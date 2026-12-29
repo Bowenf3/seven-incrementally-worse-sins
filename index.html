@@ -25,7 +25,7 @@ textarea{width:100%;min-height:84px;font-size:16px;background:#0006;border:1.5px
 #app{max-width:1240px;margin:auto;padding:0 24px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px 28px;align-items:start}
 #top,#stage{grid-column:1/-1}
 #top{display:flex;align-items:center;gap:22px;padding-top:12px}#top h1{flex:1}
-#res{display:flex;gap:26px}#res div{line-height:1.12}#res b{display:block;font-size:26px;font-weight:800}#res span{color:var(--dim);font-size:15px}
+#res{display:flex;gap:26px}#res div{line-height:1.12}#res b{display:block;font-size:26px;font-weight:800}#res button{all:unset;cursor:pointer;line-height:1.12}#res button:focus-visible{outline:3px solid var(--gold)}#res button span{text-decoration:underline dotted;text-underline-offset:3px}#res span{color:var(--dim);font-size:15px}
 #book{font:700 19px "Grenze Gotisch",Georgia,serif;padding-inline:18px}#book.due::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
 #stage{width:100vw;margin-left:calc(50% - 50vw);height:min(46vw,clamp(270px,47vh,470px));display:flex;background:#0a0606;border-block:3px solid #2b1c14}
 #view{position:relative;flex:1;overflow:hidden}#scene,#crowd{position:absolute;inset:0;width:100%;height:100%;display:block}#crowd{pointer-events:none}
@@ -36,9 +36,10 @@ textarea{width:100%;min-height:84px;font-size:16px;background:#0006;border:1.5px
 /* the elevator panel */
 #rail{width:104px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px;background:linear-gradient(90deg,#8a6524,#c39a4b 45%,#7a5820);box-shadow:inset 0 0 0 3px #3a2810}
 #rail button{flex:0 1 74px;min-height:36px;padding:2px;clip-path:none;border-radius:7px;background:#160d08;color:#d9b978;box-shadow:inset 0 0 0 2px #3a2810,0 1px 0 #e6c885;font:700 20px/1 "Grenze Gotisch",Georgia,serif}
-#rail button[aria-pressed=true]{background:radial-gradient(#ffdf96,#e0912a);color:#1c0c04}#rail button:disabled{opacity:1;color:#54402a}#rail button svg{width:14px;height:11px;fill:currentColor;display:block;margin:0 auto 2px}
+#rail button[aria-pressed=true]{background:radial-gradient(#ffdf96,#e0912a);color:#1c0c04}#rail button:disabled{opacity:1;color:#8a6c45}#rail button svg{width:14px;height:11px;fill:currentColor;display:block;margin:0 auto 2px}#rail small{font:500 14px/1.1 "Alegreya",Georgia,serif;margin-top:2px;white-space:nowrap}
 #side{display:grid;gap:12px;position:sticky;top:12px}
-#strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-block:1.5px solid var(--line);padding:9px 2px}
+#strip{display:grid;gap:8px}#strip.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;text-align:left;padding:7px 13px;align-items:baseline}.ga:disabled{opacity:1}.ga b{color:var(--gold)}.ga .m{grid-column:1/-1;position:relative;display:block;margin:3px 0}.ga small{grid-column:1/-1;color:var(--dim)}.ga:not(:disabled) small{color:var(--ink);text-decoration:underline;text-underline-offset:2px}.ga u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}.ga.hope .m i{background:var(--gold)}
 .m{height:9px;background:#0007;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-top:4px}body.heav .m{background:#fff8}.m i{display:block;height:100%;width:0;background:var(--hot)}
 #dock{display:grid;gap:10px}
 #big{--c:16px;min-height:88px;font:700 27px "Grenze Gotisch",Georgia,serif;background:var(--hot);color:var(--on);box-shadow:inset 0 0 0 4px var(--hot),inset 0 0 0 5.500px #ffffff59}
@@ -50,9 +51,22 @@ textarea{width:100%;min-height:84px;font-size:16px;background:#0006;border:1.5px
 #subrow{display:flex;gap:10px;align-items:start;margin-bottom:8px}
 #sub{display:flex;gap:4px;flex:1;flex-wrap:wrap}#sub button{flex:none;padding-inline:14px;font:700 20px/1 "Grenze Gotisch",Georgia,serif;clip-path:none;background:none;box-shadow:none;border:0;border-bottom:3px solid transparent;color:var(--dim)}#sub button[aria-pressed=true]{color:var(--ink);border-color:var(--hot)}#sub sup{font:800 13px/1 "Alegreya",serif;color:var(--gold);margin-left:2px}
 #list{display:grid}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:8px}.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+#evb.aim{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}#evb em,#goal em{font-style:normal;color:var(--gold);font-weight:700}#goal em{display:block;font-size:13px;line-height:1.1}#goal.ready em{color:inherit}
+.glow{animation:glow .6s 4 alternate ease-in-out}@keyframes glow{to{filter:brightness(1.7) drop-shadow(0 0 7px var(--gold))}}
+/* the coach */
+#coach{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:none;overflow:hidden}#coach::backdrop{background:none}
+#hole{position:absolute;border:3px solid var(--gold);box-shadow:0 0 0 200vmax #000b;pointer-events:none}
+#say{position:absolute;width:min(calc(100vw - 20px),430px);background:var(--panel);border:1.5px solid var(--gold);padding:13px 16px 14px;display:grid;gap:8px}#say p{font-size:17px;line-height:1.28}#say b{color:var(--gold)}#say .flex span{margin-left:auto;color:var(--dim)}#say button{min-width:84px}
+.rel{cursor:pointer}.only .rel:not(.lit){opacity:.12}.lit{animation:glow .7s infinite alternate ease-in-out}.reel{animation:reel 5s linear infinite}@keyframes reel{to{transform:rotate(360deg)}}
+/* the guide */
+.loop{display:grid;gap:5px;position:relative;margin-bottom:16px}.loop.shut{padding-right:30px}.loop.shut::after{content:"";position:absolute;right:6px;top:30px;bottom:58px;width:17px;border:3px solid var(--hot);border-left:0}.loop.shut::before{content:"";position:absolute;right:22px;top:23px;border:8px solid transparent;border-right-color:var(--hot);border-left:0}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border-left:3px solid var(--gold);padding:9px 11px}.stop.no{border-color:var(--line);color:var(--dim)}.stop strong{font:700 21px/1 "Grenze Gotisch",Georgia,serif}.stop p,.loop p.sm{font-size:15px;line-height:1.22;color:var(--dim)}.dn{padding-left:11px;font-size:15px}.dn i{font-style:normal;color:var(--hot);font-weight:800;font-size:19px;margin-right:4px}
+.aims{margin:0;padding-left:22px;display:grid;gap:5px}.aims .did{color:var(--dim)}.aims em{font-style:normal;color:var(--gold);font-weight:700}
+.gloss{margin:0;display:grid;gap:2px}.gloss dt{font-weight:800}.gloss dd{margin:0 0 8px;color:var(--dim)}
+.sum{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;max-height:52vh;overflow-y:auto}.sum dd{margin:0;text-align:right}.sum em{font-style:normal;color:var(--dim)}.sum b{color:var(--gold)}
 /* one plaque per thing you own */
 .card{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 11px;align-items:center;background:var(--panel);padding:9px 10px 10px 9px;border-left:3px solid var(--line)}
-.card.on{border-left-color:var(--gold)}.card p{color:var(--dim);line-height:1.2;font-size:15px}.card strong{font-size:18px;line-height:1.1}
+.card.on{border-left-color:var(--gold)}.card.two{grid-template-columns:minmax(0,1fr) auto}.card .w{font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}.card .wide{grid-column:1/-1;margin-top:7px}.sa{margin:4px 0}.sa button{min-height:40px;padding-inline:11px}.card p{color:var(--dim);line-height:1.2;font-size:15px}.card strong{font-size:18px;line-height:1.1}
 .name{all:unset;cursor:pointer;display:block}.name:focus-visible{outline:3px solid var(--gold)}button.name:not(:disabled):active{transform:none}
 .seal{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#0000 60%,var(--line) 62%,var(--line) 66%,#0000 68%),#0005;overflow:hidden}body.heav .seal{background:#fff7}
 .seal svg{width:27px;height:27px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.seal.face svg{width:52px;height:52px;stroke:none}.off .seal{filter:grayscale(1);opacity:.5}
@@ -79,10 +93,10 @@ dialog::backdrop{background:#000c}dialog>div{display:grid;gap:11px}dialog p{font
  #top{padding:4px 8px 4px 12px;gap:8px}#top h1{display:none}#res{flex:1;gap:8px}#res div{flex:1}#res b{font-size:19px}#res span{font-size:13px;white-space:nowrap}
  #book{min-height:40px;padding-inline:12px;font-size:18px}
  #stage{width:100%;margin:0;flex:none;height:calc((100vw - 70px)*.52 + 4px);max-height:32vh;border-width:2px}
- #rail{width:70px;padding:5px;gap:4px}#rail button{font-size:17px;min-height:0;flex:1 1 0}#rail button svg{display:none}
+ #rail{width:70px;padding:5px;gap:4px}#rail button{font-size:17px;min-height:0;flex:1 1 0}#rail small{font-size:12px;margin-top:1px}#rail{gap:3px}#rail button{padding:0}#rail.four button{font-size:14.500px;line-height:.85}#rail.four small{font-size:11px;line-height:1;margin:0}#rail button svg{margin-bottom:1px}#say p{font-size:16px}
  #temp{left:4px;top:4px;font-size:13px;padding:1px 7px}
  #side{display:contents}
- #strip{order:2;border-top:0;padding:4px 12px 5px;gap:0 10px}#strip p{font-size:14px;line-height:1.15}#strip .m{height:7px}#strip button{min-height:40px;font-size:14px;padding-inline:11px}
+ #strip{order:2;padding:5px 10px 3px;gap:7px}.ga{--c:7px;min-height:0;font-size:14.500px;padding:4px 10px 5px}.ga .m{height:7px;margin:2px 0}.ga small{font-size:13px}
  #toast{top:56px;left:76px;translate:none;width:calc(100vw - 82px);font-size:15px;padding:6px 10px;line-height:1.18}
  #main{order:3;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 8px;min-height:120px}
  #subrow{position:sticky;top:0;background:var(--bg);padding:2px 0 4px;margin:0;z-index:2;gap:5px}
@@ -90,12 +104,13 @@ dialog::backdrop{background:#000c}dialog>div{display:grid;gap:11px}dialog p{font
  #more{display:block;position:sticky;bottom:-8px;margin:0 -12px -8px;padding:20px 0 4px;text-align:center;pointer-events:none;background:linear-gradient(transparent,var(--bg) 62%)}#more button{pointer-events:auto;min-height:30px;padding:2px 18px;font-size:14px}
  .faces.lab{grid-template-columns:repeat(4,minmax(0,1fr))}.faces.lab small{font-size:14px}.grid{gap:5px}.card{grid-template-columns:38px minmax(0,1fr) auto;gap:0 9px;padding:3px 6px 6px 6px}.card strong{font-size:16.500px}.card p{font-size:13.500px}.card .joke:not(.open){display:none}.seal{width:38px;height:38px}.seal svg{width:21px;height:21px}.seal.face svg{width:38px;height:38px}.buy{min-width:88px;padding-inline:8px;font-size:15px}.act button{padding-inline:9px;font-size:14px}.act small{font-size:12.500px}
  #dock{order:4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 8px;padding:6px 10px 9px;border-top:1.5px solid var(--line)}
- #evb{grid-column:1/-1;min-height:38px;font-size:15px;padding-block:2px}
+ #evb{grid-column:1/-1;min-height:38px;font-size:15px;padding-block:2px}#goal em{font-size:12px}#goal{line-height:1.05}
  #big,#goal{min-height:58px;font-size:21px;padding:2px 9px}#goal{font-size:16px}#big small,#goal small{font-size:13px}#big{--c:12px}
 }
-@media(max-width:350px){#toast{left:68px;width:calc(100vw - 74px)}#goal{font-size:15px}#rail{width:62px}#rail button{font-size:15.500px}#sub button{font-size:16px;padding-inline:2px}#res b{font-size:17px}#res span{font-size:12px}#book{padding-inline:9px}.buy{min-width:80px;font-size:14px}}
+@media(max-width:375px){#rail.four small{display:none}#rail.four button{font-size:17px}}
+@media(max-width:350px){#rail small{font-size:11px;margin:0}.ga{padding-inline:7px;font-size:13px}.ga small{font-size:12px}#toast{left:68px;width:calc(100vw - 74px)}#goal{font-size:15px}#rail{width:62px;padding:4px}#rail button,#rail.four button{font-size:15px;line-height:.95}#sub button{font-size:16px;padding-inline:2px}#res b{font-size:17px}#res span{font-size:12px}#book{padding-inline:9px}.buy{min-width:80px;font-size:14px}}
 @media(max-width:760px) and (max-height:520px){body{overflow:auto}#app{height:auto}}
-@media(prefers-reduced-motion:reduce){.fl{animation:none}.fly{display:none}button:active{transform:none!important}body{transition:none}}
+@media(prefers-reduced-motion:reduce){.fl,.reel,.glow{animation:none}.glow{outline:4px solid var(--gold)}.fly{display:none}button:active{transform:none!important}body{transition:none}}
 </style></head><body>
 <div id="app">
 <header id="top"><h1>The Seven Incrementally Worse Sins</h1><div id="res"></div><button id="book" data-a="tab:board">Book</button></header>
@@ -103,7 +118,7 @@ dialog::backdrop{background:#000c}dialog>div{display:grid;gap:11px}dialog p{font
 <div id="side"><div id="strip"></div><div id="dock"><button id="evb" data-a="memo" hidden></button><button id="big"></button><button id="goal"></button></div></div>
 <main id="main"><div id="subrow"><div id="sub"></div><div id="mode"></div></div><div id="list"></div><div id="more"><button data-a="more">More below</button></div></main>
 </div>
-<div id="toast" role="status" hidden></div><dialog id="memo" aria-label="Message"><div id="memoin"></div></dialog>
+<div id="toast" role="status" hidden></div><dialog id="memo" aria-label="Message"><div id="memoin"></div></dialog><dialog id="coach" aria-label="Guide"><div id="hole"></div><div id="say"></div></dialog>
 <script>
 {
 /*LOGIC*/
@@ -122,7 +137,7 @@ const SCH=[
 const RANKS=[
  [100,'Initiate','They cut your palm and pressed it into the book. Every print in it is still wet.'],
  [1600,'Courier','You carried a box across the city. You were told not to answer it.'],
- [22000,'Handler','You have eleven people under you. The society also has someone on the gate of heaven, and they work for you now.'],
+ [22000,'Handler','You have eleven people under you, and one of them works on the gate of heaven.'],
  [3e5,'Warden','You have the keys to the rooms under the table. The people you sent in there are thinner.'],
  [4e6,'Keeper of the minutes','You have read the minutes. They go back to 1711 and the handwriting never changes.'],
  [5e7,'Inner circle','They took off their gloves to shake your hand. None of them has fingerprints.'],
@@ -219,26 +234,64 @@ const JOBS=[
  ['Replace a bishop',300,.3,'rule',1,'The new one is much stricter, and heaven listens to him.','He really did see something, and he is telling people.',3],
  ['Bury something under a square',360,.15,'inf',900,'People have started gathering there at night. They cannot say why.','The council is putting in a fountain.',2],
  ['Open a school',480,.1,'lev',4,'The first class has graduated. They believe all of it.','One of the parents sat in on a lesson.',3]];
-/* relics are kept for good and appear in the scene: name, line, floor (0 society, 1 hell, 2 heaven), price */
+/* relics are kept for good and appear in the scene: name, line, floor (0 society, 1 hell, 2 heaven), price, what it does */
 const RELIC=[
- ['The founders','Two portraits. Someone has cut the eyes out from behind.',0,3000],
- ['Hands of glory','Candles made from hanged men. They burn all night.',0,2e5],
- ['The clock','It counts down. Nobody will say to what.',0,2e7],
- ['The bone chandelier','Every member leaves something to the society.',0,3e9],
- ['Blood on the table','It ran down the front in 1711 and has never dried.',0,1e12],
- ['The red window','The glass was clear when we put it in.',0,1e15],
- ['The organ','The pipes are thigh bones. It plays when nobody is near it.',0,1e19],
- ['The seal','Drawn behind the table, in one line, by all seven of them.',0,1e24],
- ['Gibbets','They can see the elevator from up there.',1,1e6],
- ['The chains','They run up through the ceiling. Something up there pulls back.',1,1e10],
- ['The bell','Rings once for every soul. It has not stopped since we opened.',1,1e14],
- ['The ribs','Hell was built inside something that died here.',1,1e18],
- ['The mouths','They used to be in the choir.',1,1e22],
- ['The eye','It opened when hell reached this temperature.',1,1e27],
- ['Razor wire','Along the top of the gate, painted gold.',2,1e7],
- ['The saints','Four statues. The faces were chiselled off so nobody can compare.',2,1e11],
- ['The list','Everyone who has been refused. It reaches the ground.',2,1e17],
- ['The black sun','Heaven has been turned down to save it for later.',2,1e21]];
+ ['The founders','Two portraits. Someone has cut the eyes out from behind.',0,3000,'Rumors are worth twice as much.'],
+ ['Hands of glory','Candles made from hanged men. Nobody wakes up while they burn.',0,2e5,'Jobs go wrong half as often.'],
+ ['The clock','It counts down. Nobody will say to what.',0,2e7,'Jobs take a third less time.'],
+ ['The bone chandelier','Every member leaves something to the society.',0,3e9,'Influence +30%.'],
+ ['Blood on the table','It ran down the front in 1711 and has never dried.',0,1e12,'Each piece of leverage adds 18% influence, not 12%.'],
+ ['The red window','The glass was clear when we put it in.',0,1e15,'Exposure rises a quarter slower.'],
+ ['The organ','The pipes are thigh bones. It plays when nobody is near it.',0,1e19,'Influence +60%.'],
+ ['The seal','Drawn behind the table, in one line, by all seven of them.',0,1e24,'Influence ×2.'],
+ ['Gibbets','They can see the elevator from up there.',1,1e6,'Slamming the desk earns three times as much.'],
+ ['The chains','They run up through the ceiling. Something up there pulls back.',1,1e10,'Greed’s vault pays 50% more.'],
+ ['The bell','Rings once for every soul. It has not stopped since we opened.',1,1e14,'Souls arrive twice as fast.'],
+ ['The ribs','Hell was built inside something that died here.',1,1e18,'Torment +60%.'],
+ ['The mouths','They used to be in the choir.',1,1e22,'Gluttony does twice as much.'],
+ ['The eye','It opened when hell reached this temperature.',1,1e27,'Torment ×2.'],
+ ['Razor wire','Along the top of the gate, painted gold.',2,1e7,'Heaven’s rules cost half as much.'],
+ ['The saints','Four statues. The faces were chiselled off so nobody can compare.',2,1e11,'Hope fades half as fast.'],
+ ['The list','Everyone who has been refused. It reaches the ground.',2,1e17,'Each person you refuse in person makes their sin 10% stronger, not 5%.'],
+ ['The black sun','Heaven has been turned down to save it for later.',2,1e21,'Full hope is worth ×3 influence, not ×2.']];
+/* the prayer line: five parts, bought in order, lost at a takeover: name, line, what it does, price */
+const MACH=[
+ ['The answering machine','“Your prayer is important to us.”','Makes a saint by itself when hope runs low.',6e4],
+ ['Hold music','One hymn, on a loop. Nobody hangs up.','Hope fades half as fast.',2.5e6],
+ ['Press one for miracles','There is no miracle department.','Saints cost half as much.',1.5e8],
+ ['A place in the queue','It tells everyone they are next.','Hope fades half as fast again.',2e10],
+ ['The voice of God','A recording. He has not picked up in years.','Hope never falls below 50%.',4e12]];
+/* what each division needs from you, shown once when it first opens */
+const DTIP=['','Press Open on its card to empty the vault. The bonus peaks after about three minutes.','Leave everything alone for a minute and watch it climb.','Press Feed on its card to start, and stop when souls run low.','Put levels into Envy and into whichever division it is copying.','Tap its name to choose who it is paired with.','Press Spotlight on its card when Pride is your strongest division.'];
+/* guided tours: floor to stand on, what to point at, heading, words. Each plays once and can be replayed from the Book */
+const TOUR={
+ start:[0,[
+  ['soc','#view','You have been chosen','This is the society. It has met in this room since 1711. What it wants is influence: people all over the city who believe what we tell them.'],
+  ['soc','#t-in','The lonely come to us','They come in by the door on the left and are put to work in the rooms under the table. Hardly anyone asks where they go afterwards.'],
+  ['soc','#big','Whisper a rumor','Each press brings in a little influence. Influence pays for everything in this room, starting with people who will whisper for you.'],
+  ['soc','#goal','What you are working towards','This button always shows the next big step. To begin with, that is a rank. Each rank pays 25% more, brings somebody new to hire and fills another chair. There are seven chairs.'],
+  ['soc','#evb','What to do now','Follow this line if you are not sure what to do. The Book, at the top, explains how everything works.']]],
+ heav:[1,[
+  ['heav','#view','Heaven','Everyone who dies comes here first and asks to be let in. The society has somebody on the gate. They answer to you now, so you can change who gets through.'],
+  ['heav','#t-gate',()=>`Heaven lets in ${chance(admit())}`,'The ones it refuses have nowhere to go. We offer them a second hearing if they work for us until it comes up. It never comes up. That is where our people come from.'],
+  ['heav','#goal','Write a rule','Each rule makes heaven refuse more people. More refused means more people working for you, and more influence.'],
+  ['heav','[data-a=saint]','Keep them hoping','Nobody waits for a second hearing unless somebody gets in now and then. Press this to make a saint and fill the bar. Full hope doubles your influence, and it fades in about three minutes.'],
+  ['heav','#machine','The answering machine','Buy this and it makes the saints for you. Its other parts make hope fade more slowly and saints cost less.']]],
+ hell:[2,[
+  ['hell','#view','The society belongs to hell','The seven people at the table were never people. Everyone who worked for you was sent down here when you had finished with them.'],
+  ['hell','#t-lift','Where they come from','Heaven refuses them, the society uses them, and then they come down here as souls. The more influence you earn upstairs, the more souls arrive.'],
+  ['hell','[data-a="fig:7"]','Seven divisions','Each sin runs one. They turn souls into torment, which is what hell earns, and every soul you hold makes all of them earn more. Open Wrath first, then slam its desk.'],
+  ['hell','#goal','Quotas','Hell expects seven payments of torment. Each one opens the next sin. Meet all seven and you can take the company for yourself.']]],
+ deep:[3,[
+  ['deep','#view','The floor under hell','Hell can only use a soul for so long. When there is nothing left to take, it drains down here.'],
+  ['deep','#t-drum','The wash','The drum washes out everything they were. Then they go up the pipes and are born.'],
+  ['deep','#rail','Round again','They grow up, they die, and they ask heaven to let them in. Your rules turn them away, the society takes them, and hell uses them up. It is one loop, and you run all of it.'],
+  ['deep','#main','What you decide','Choose how many souls to send, how hard to wash them, and which sin to leave in. Souls that are born raise influence upstairs. The sin you leave in works harder in hell.']]],
+ perks:[4,[
+  ['board','#list','You own the company','You closed the old society and were paid in shares. Perks cost shares, and you keep every perk for good.'],
+  ['board','#goal','Start again, stronger','Spend what you want to, then press this. Ranks and quotas cost more this time, and your perks make up for it.']]],
+ exp:[11,[['soc','[data-a=cover]','Exposure','This is how much the public knows about us. Being talked about pays: the number on the right multiplies your influence. At 100% you are exposed and lose 30% of what you have. Press here to run a cover story, which takes 45 off.']]],
+ lev:[12,[['soc','#res button',()=>`You hold ${S.lev} leverage`,()=>`Leverage is something we know about somebody powerful, so they do what we ask. Each piece adds ${levEach()*100|0}% influence until your next takeover. Press your influence at any time to see everything that adds to it.`]]]};
 const PATRON=['Rumors are worth four times as much.','Unspent influence earns interest.','Influence doubles after 20 seconds without a button press.','Operatives double every 20 hires, not every 25.','You also earn half of your best operative’s income again.','Exposure rises 40% slower.','Fame pays double.'];
 const NAMES=['The Lower Table','The Tuesday Group','Friends of the Bereaved','The Quiet Fund','A Reading Circle','The Lower Table, Restored'];
 /* promotions: perk, new name, effect */
@@ -283,7 +336,7 @@ const PERK=[
  ['The long sleep','At level 100, each Sloth level adds 2% of your best division’s output, more with rest.',10],
  ['Open pit','Skip the elevator. The pit is there from the moment hell opens.',9],
  ['Coalition','Run two charters at once.',25],
- ['Calendar of saints','A new saint is made whenever hope runs out.',7],
+ ['Calendar of saints','The answering machine and its hold music are already installed when heaven opens.',7],
  ['Standing orders','When nobody is on a job, the longest one on offer starts by itself.',10],
  ['Letter of the law','Start each society with the first rule of every virtue already in force.',12],
  ['Inherited files','Keep a third of your leverage after a takeover.',15],
@@ -316,7 +369,7 @@ const quota=()=>QUOTA[S.q]*qx(S.runs)*ease(),rankCost=()=>RANKS[S.rank][0]*RANKX
 const fresh=()=>({v:1,inf:0,ops:zeros(7),sch:zeros(9),rank:0,exp:0,fix:0,slump:0,boost:0,at:45,cn:0,ca:0,still:0,
  hell:0,tor:0,lt:0,souls:0,div:zeros(7),q:0,rage:0,pot:0,potT:0,feed:0,pair:0,pair2:1,spot:0,strike:0,fury:0,bonus:0,spec:zeros(7),train:zeros(7),ven:zeros(21),
  shares:0,perk:zeros(30),ch:-1,ch2:-1,mo:0,nt:0,pit:0,hot:0,aw:zeros(32),deep:0,echo:0,depth:0,old:zeros(5),share:2,vs:zeros(21),patron:-1,patron2:-1,runs:0,ev:-1,evT:60,
- gate:zeros(7),hope:0,saints:0,app:-1,appT:25,ref:0,letin:0,conv:zeros(7),oath:zeros(4),lev:0,job:-1,jobT:0,offer:[-1,-1,-1],jobs:0,relic:zeros(18),stain:0,wash:1,born:0,anew:0,
+ gate:zeros(7),hope:0,saints:0,app:-1,appT:25,ref:0,letin:0,conv:zeros(7),oath:zeros(4),lev:0,job:-1,jobT:0,offer:[-1,-1,-1],jobs:0,relic:zeros(18),stain:0,wash:1,born:0,anew:0,mach:0,sa:25,tour:zeros(24),
  log:[],last:Date.now(),buy:1,tab:'soc',t:0});
 let S=fresh();
 const pat=k=>S.patron===k||(!!S.perk[15]&&S.patron2===k);
@@ -325,16 +378,19 @@ const oath=(i,k)=>S.oath[i]===k;
 const pAt=()=>S.perk[29]?75:100;
 const prom=i=>!!PROMO[i]&&S.perk[PROMO[i][0]]>0&&S.ops[i]>=pAt();
 const hprom=i=>!!HPROMO[i]&&S.perk[HPROMO[i][0]]>0&&S.div[i]>=pAt();
-const relics=()=>sum(S.relic),relicMul=()=>1.08**relics();
+const relics=()=>sum(S.relic),rl=i=>!!S.relic[i];
 const award=()=>1+.03*sum(S.aw);
-const levMul=()=>1+.12*S.lev;
+const levEach=()=>rl(4)?.18:.12,levMul=()=>1+levEach()*S.lev;
 /* heaven lets nearly everyone in to begin with; each rule turns some of them away, and each virtue's refusals suit one sin */
 const heaven=()=>S.rank>=3,rules=()=>sum(S.gate);
 const admit=()=>.98*.62**rules(),refused=()=>1-admit();
 const gateMul=()=>heaven()?1+6*(refused()-.02)/.98+.8*Math.log10(.98/admit()):1;
-const hopeMul=()=>heaven()?1+S.hope/100:1;
-const ruleCost=()=>4e4*2.8**Math.max(0,rules()-(S.perk[27]?7:0))*rx(S.runs)**.8;
-const saintCost=()=>infRate()*20;
+const hopeMul=()=>heaven()?1+S.hope/100*(rl(17)?2:1):1;
+const hopeFade=()=>.55*(S.mach>1?.5:1)*(S.mach>3?.5:1)*(rl(15)?.5:1),hopeMin=()=>S.mach>4?50:0;
+const ruleCost=()=>4e4*2.8**Math.max(0,rules()-(S.perk[27]?7:0))*rx(S.runs)**.8*(rl(14)?.5:1);
+const saintCost=()=>infRate()*20*(S.mach>2?.5:1),machCost=()=>MACH[S.mach][3]*rx(S.runs)**.8;
+/* the share of income the machine spends at its present setting */
+const machShare=()=>S.sa<0||S.mach<1?0:Math.min(1,20*(S.mach>2?.5:1)/((100-S.sa)/hopeFade()));
 /* the wash */
 const washOn=()=>!!S.deep&&!!S.hell&&S.share>0;
 const washSpeed=()=>[2,1,.5][S.wash]*(S.old[4]?2:1);
@@ -345,23 +401,26 @@ const deepMul=()=>1+.1*S.depth;
 const digCost=()=>500*2.2**S.depth,oldCost=i=>OLD[i][2]*OLD[i][3]**S.old[i];
 const crackOpen=()=>!S.deep&&S.runs>=10&&S.q>6&&S.div.every(x=>x>=100);
 /* sinners made at the gate, stains left in by the wash */
-const vice=i=>(1+.2*S.gate[i])*(1+.05*S.conv[i])*stainMul(i);
+const vice=i=>(1+.2*S.gate[i])*(1+(rl(16)?.1:.05)*S.conv[i])*stainMul(i);
 const mile=(n,k=25)=>2**Math.floor(n/k),mk=()=>pat(3)?20:25;
 const opRaw=i=>{let x=S.ops[i]*OPS[i][3]*mile(S.ops[i],mk())*(S.sch[i]?3:1);if(oath(2,2)&&i<3)x*=8;if(ch(3)){let n=0;for(let j=0;j<i;j++)n+=S.ops[j];x*=1+.006*n}return x};
 const opsOut=()=>{const o=OPS.map((_,i)=>opRaw(i));if(prom(0)){let u=0;for(let i=1;i<7;i++)if(S.ops[i])u=Math.max(u,o[i]/S.ops[i]);o[0]=Math.max(o[0],u*S.ops[0])}
  if(oath(2,1)){let b=0;for(let i=1;i<7;i++)if(o[i]>o[b])b=i;o[b]*=2}if(prom(2))for(let i=0;i<7;i++)o[i]*=1+.03*S.ops[2];return o};
 const opOut=i=>opsOut()[i];
 const fame=()=>{const q=prom(3),E=S.exp/100;let m=ch(2)?4*(q?1:E):ch(1)?0:1.5*(q?1:E);if(ch(1))m+=2*(q?1:(1-E)**2);return 1+m*(pat(6)?2:1)*(q?1+.03*S.ops[3]:1)};
-const infRate=()=>{const o=opsOut();let r=sum(o);if(pat(4))r+=Math.max(...o)/2;
- r*=fame()*(ch(5)?1.45:1.25)**S.rank*3**S.perk[0]*(1+.5*Math.log10(1+S.lt))*2**S.old[0]*deepMul()*award()*relicMul()*levMul()*gateMul()*hopeMul()*bornMul();
- if(oath(0,1))r*=1.5;if(oath(3,1))r*=.8;if(oath(3,2))r*=1.6;
- if(ch(0))r*=1+.025*S.mo;if(ch(4))r*=1+3*Math.min(1,S.nt/120);
- if(pat(2)&&S.still>20)r*=2;if(S.slump>0)r*=.25;if(S.boost>0)r*=2;return r};
-const rumor=()=>((S.sch[7]?5:1)+infRate()*(.04+(S.sch[8]?.06:0)))*(pat(0)?4:1)*(ch(0)?2:1)*(oath(1,1)?3:1);
-const heat=()=>{const n=sum(S.ops);return n?(.5+.008*n)*.88**S.fix*(S.perk[2]?.67:1)*(pat(5)?.6:1)*(ch(2)?1.5:1)*(oath(0,1)?1.3:oath(0,2)?.6:1):0};
+/* income is what the operatives bring in, multiplied by each of these in turn; the same list is shown when you press your influence */
+const infParts=()=>[
+ ['Ranks',(ch(5)?1.45:1.25)**S.rank],['Fame, from exposure',fame()],['People heaven refuses',gateMul()],['Hope',hopeMul()],['Leverage',levMul()],
+ ['Oaths',(oath(0,1)?1.5:1)*(oath(3,1)?.8:oath(3,2)?1.6:1)],['Charter',(ch(0)?1+.025*S.mo:1)*(ch(4)?1+3*Math.min(1,S.nt/120):1)],
+ ['Relics',(rl(3)?1.3:1)*(rl(6)?1.6:1)*(rl(7)?2:1)],['Honors',award()],['Old boys’ network',3**S.perk[0]],['Torment earned in hell',1+.5*Math.log10(1+S.lt)],
+ ['The wash',2**S.old[0]*deepMul()*bornMul()],['Your sponsor',pat(2)&&S.still>20?2:1],['Lying low',S.slump>0?.25:1],['Double influence',S.boost>0?2:1]];
+const infBase=()=>{const o=opsOut();return sum(o)+(pat(4)?Math.max(...o)/2:0)};
+const infRate=()=>infParts().reduce((r,p)=>r*p[1],infBase());
+const rumor=()=>((S.sch[7]?5:1)+infRate()*(.04+(S.sch[8]?.06:0)))*(pat(0)?4:1)*(ch(0)?2:1)*(oath(1,1)?3:1)*(rl(0)?2:1);
+const heat=()=>{const n=sum(S.ops);return n?(.5+.008*n)*.88**S.fix*(S.perk[2]?.67:1)*(pat(5)?.6:1)*(ch(2)?1.5:1)*(oath(0,1)?1.3:oath(0,2)?.6:1)*(rl(5)?.75:1):0};
 const cover=()=>Math.max(8,infRate()/fame()*10)*(oath(0,2)?.5:1);
 const autoOn=()=>S.rank>=5||!!S.perk[3];
-const soulRate=()=>S.hell?infRate()**.25*2**S.perk[13]*(S.pit?1.5:1)*(oath(3,1)?2:1):0;
+const soulRate=()=>S.hell?infRate()**.25*2**S.perk[13]*(S.pit?1.5:1)*(oath(3,1)?2:1)*(rl(10)?2:1):0;
 const soulMul=()=>1+Math.sqrt(S.souls)/40;
 const opened=i=>!!S.hell&&i<=S.q&&i<7;
 const specLv=()=>S.perk[10]?10:25;
@@ -378,13 +437,14 @@ const restNeed=()=>{const n=sp(2,0),d=sp(2,1);return n&&d?45:n?15:d?180:60};
 const rest=()=>Math.min(1,S.still/restNeed());
 const fed=()=>!!S.feed&&S.div[3]>0&&S.souls>10;
 const lustBase=v=>S.div[5]&&!S.train[5]?.08*S.div[5]*(sp(5,1)?1.6:1)*(v(16)&&fed()?1.5:1)*vice(5):0;
+const torParts=()=>[['Souls you hold',soulMul()],['Compounding misery',2**S.perk[1]],['Relics',(rl(11)?1.6:1)*(rl(13)?2:1)],['Honors',award()],['The wash',1.6**S.old[1]*deepMul()],['Strike',S.strike>0?.3:1],['Double output',S.fury>0?2:1]];
 /* every division's output per second, with all the ways they affect each other */
 const divOut=()=>{const A=active(),v=j=>A.includes(j),o=zeros(7),r=S.rage/100,F=fed(),R=rest();
- const g=soulMul()*2**S.perk[1]*1.6**S.old[1]*deepMul()*award()*relicMul()*(S.strike>0?.3:1)*(S.fury>0?2:1);
+ const g=torParts().reduce((x,p)=>x*p[1],1);
  for(const i of [0,1,2,3,6])o[i]=S.train[i]>0?0:S.div[i]*DIV[i][3]*mile(S.div[i])*g*vice(i);
  o[0]*=(1+5*r)*(v(4)?2:1);
  o[2]*=(sp(2,1)?15:6)*R;
- o[3]*=(F?(sp(3,1)?8:5):.5)*(v(2)?1+2*r:1)*(v(17)?3:1);
+ o[3]*=(F?(sp(3,1)?8:5):.5)*(v(2)?1+2*r:1)*(v(17)?3:1)*(rl(12)?2:1);
  const lb=lustBase(v),tri=sp(5,0),L=zeros(7);
  if(lb){for(let i=0;i<7;i++)L[i]=sp(5,2)&&i!==5?lb/4:0;L[S.pair]=lb*(tri?.7:1);if(tri&&S.pair2!==S.pair)L[S.pair2]=lb*.7;if(v(13))L[2]=Math.max(L[2],lb);if(v(18))L[4]=Math.max(L[4],lb/2)}
  const loved=S.pair===6||(tri&&S.pair2===6),near=Math.abs(S.div[4]-S.div[6])<=10,riv=v(19)?(near?2.2:1.5):1;
@@ -402,7 +462,7 @@ const divOut=()=>{const A=active(),v=j=>A.includes(j),o=zeros(7),r=S.rage/100,F=
  o.L=L;o.lb=lb;o.A=A;o.C=C;return o};
 const flow=o=>o[0]+o[2]+o[3]+o[4]+o[6];
 const potIn=o=>o[1]+(o.A.includes(7)?.2*o[3]:0)+(o.A.includes(8)?.15*o[4]:0);
-const payout=()=>S.pot*potMul()*(active().includes(9)?1+lustBase(j=>active().includes(j)):1);
+const payout=()=>S.pot*potMul()*(rl(9)?1.5:1)*(active().includes(9)?1+lustBase(j=>active().includes(j)):1);
 const opBase=i=>OPS[i][2]*(ch(5)?1.5:1)*(oath(1,2)?.7:1);
 const cost=(base,n,k,g=1.15)=>base*g**n*(g**k-1)/(g-1);
 const maxN=(base,n,cash,g=1.15)=>Math.max(0,Math.floor(Math.log(cash*(g-1)/(base*g**n)+1)/Math.log(g)));
@@ -418,23 +478,25 @@ const gain=s=>{S.inf+=Math.max(20,infRate()*s)};
 const earn=x=>{S.tor+=x;S.lt+=x};
 const tgain=s=>{const o=divOut();earn(Math.max(20,flow(o)*s))};
 const relicOpen=i=>[true,!!S.hell,heaven()][RELIC[i][2]],relicCash=i=>RELIC[i][2]===1?'tor':'inf';
-const jobRank=()=>S.rank;
+const jobRisk=j=>j[2]*(rl(1)?.5:1),jobTime=j=>Math.round(j[1]*(rl(2)?2/3:1));
 const deal=()=>{const ok=JOBS.map((_,i)=>i).filter(i=>JOBS[i][7]<=S.rank&&(JOBS[i][3]!=='rule'||rules()<35)&&i!==S.offer[0]),p=(a,b)=>{const l=ok.filter(i=>JOBS[i][1]>=a&&JOBS[i][1]<b);return l.length?l[Math.floor(Math.random()*l.length)]:-1};S.offer=[p(0,100),p(100,200),p(200,999)]};
-const JR={inf:j=>`${j[4]}s of influence`,exp:()=>'exposure to zero',lev:j=>`${j[4]} leverage, influence +${12*j[4]}%`,ops:()=>'4 of your best operative',souls:j=>S.hell?`${j[4]}s of souls`:`${j[4]}s of influence`,rule:()=>'a free rule in heaven'};
+const JR={inf:j=>`${j[4]}s of influence`,exp:()=>'exposure to zero',lev:j=>`${j[4]} leverage: influence +${Math.round(levEach()*100*j[4])}% until the takeover`,ops:()=>'4 of your best operative',souls:j=>S.hell?`${j[4]}s of souls`:`${j[4]}s of influence`,rule:()=>'a free rule in heaven'};
 const addRule=()=>{const l=GATE.map((_,i)=>i).filter(i=>S.gate[i]<5).sort((a,b)=>S.gate[a]-S.gate[b]);if(l.length)S.gate[l[0]]++;return l[0]};
-const finish=()=>{const j=JOBS[S.job];S.job=-1;S.jobs++;deal();if(Math.random()<j[2]){S.exp=Math.min(97,S.exp+25);note(`${j[0]}: it went wrong, exposure +25. ${j[6]}`);return}
+const finish=()=>{const j=JOBS[S.job];S.job=-1;S.jobs++;deal();if(Math.random()<jobRisk(j)){S.exp=Math.min(97,S.exp+25);note(`${j[0]}: it went wrong, exposure +25. ${j[6]}`);return}
  if(j[3]==='inf'||j[3]==='souls'&&!S.hell)gain(j[4]);if(j[3]==='souls'&&S.hell)S.souls+=soulRate()*j[4];if(j[3]==='exp')S.exp=0;if(j[3]==='lev')S.lev+=j[4];if(j[3]==='rule')addRule();
  if(j[3]==='ops'){let b=0;for(let i=0;i<7;i++)if(S.ops[i])b=i;S.ops[b]+=j[4]}
  note(`${j[0]}: done, ${JR[j[3]](j)}. ${j[5]}`)};
 /* pays what it costs, or whatever you have if you are short, so it can never fail to fire */
 const autoCover=()=>{S.inf-=Math.min(S.inf,cover());S.exp=Math.max(0,S.exp-45);S.cn++;S.ca=S.t;if(S.cn===1)note('A cover story ran without you. Automatic cover is working.')};
+/* like the automatic cover story, it takes what you have if you are short, so it can never fail to fire */
+const autoSaint=()=>{S.inf-=Math.min(S.inf,saintCost());S.hope=100;S.saints++};
 const step=(dt,away)=>{const k=away&&!S.perk[12]?.5:1;
  S.t+=dt;const r=infRate();S.inf+=r*dt*k;S.nt+=dt;S.mo*=.925**dt;
  if(prom(1)){const n=S.ops[1]/5;S.inf+=rumor()*n*dt*k;if(ch(0))S.mo=Math.min(100,S.mo+6*n*dt)}
  if(pat(1))S.inf+=Math.min(S.inf*.002,r)*dt*k;
  for(const x of ['slump','boost','strike','fury','bonus'])S[x]=Math.max(0,S[x]-dt);
  S.train=S.train.map(x=>Math.max(0,x-dt));
- S.hope=Math.max(0,S.hope-dt*.55);if(heaven()&&S.perk[25]&&S.hope<=0&&S.inf>=saintCost())act.saint();
+ S.hope=Math.max(heaven()?hopeMin():0,S.hope-dt*hopeFade());if(heaven()&&S.mach>0&&S.sa>=0&&S.hope<=S.sa&&r>0)autoSaint();
  if(S.rank>0){if(S.offer.every(x=>x<0))deal();if(S.job>=0){S.jobT-=dt;if(S.jobT<=0)finish()}else if(S.perk[26])act.job(S.offer[2]>=0?2:S.offer[1]>=0?1:0)}
  if(!away){S.exp+=heat()*dt;
   if(S.at&&autoOn()&&S.exp>=S.at)autoCover();
@@ -449,6 +511,7 @@ const step=(dt,away)=>{const k=away&&!S.perk[12]?.5:1;
   const o=divOut();S.pot+=potIn(o)*dt*k;if(S.pot>0)S.potT+=dt*(v(6)&&rest()>=1?2:1);earn(flow(o)*dt*k);
   if(fed())S.souls*=(1-(sp(3,1)?.04:.015)*(sp(3,0)?.5:1))**dt;
   if(S.pot>0&&(sp(1,1)&&S.potT>=60||S.perk[6]&&potMul()>=potCap()))act.vault()}};
+const slamPay=o=>Math.max(1,o[0]*.25+(o.A.includes(5)?o[6]*.25:0))*(rl(8)?3:1);
 const crowdUp=()=>{S.mo=Math.min(100,S.mo+6)};
 const wake=()=>{S.nt=Math.min(120,S.nt)*.75;S.still=S.div[2]&&sp(2,2)?Math.min(S.still,restNeed())/2:0};
 const oathDue=()=>{for(let i=0;i<4;i++)if(S.rank>=OATHS[i][0]&&!S.oath[i])return i;return -1};
@@ -456,12 +519,13 @@ const act={
  rumor(){S.inf+=rumor();if(ch(0))crowdUp()},
  charter(k){if(S.rank<2||S.runs<CHARTER[k][2]||S.ch===k)return;if(S.ch<0)S.ch=k;else if(S.perk[24]&&S.ch2<0)S.ch2=k;else return;note(CHARTER[k][0]+' is in the bylaws until the next takeover.')},
  oath(x){const i=x/10|0,k=x%10;if(oathDue()<0||S.oath[i]||S.rank<OATHS[i][0])return;S.oath[i]=k;note('Sworn: '+OATHS[i][k][0].toLowerCase()+'. '+OATHS[i][k][1])},
- job(k){const j=S.offer[k];if(j===undefined||j<0||S.job>=0||S.rank<1)return;S.job=j;S.jobT=JOBS[j][1]},
+ job(k){const j=S.offer[k];if(j===undefined||j<0||S.job>=0||S.rank<1)return;S.job=j;S.jobT=jobTime(JOBS[j])},
  rule(i){const c=ruleCost();if(!heaven()||S.gate[i]>4||S.inf<c)return;S.inf-=c;S.gate[i]++;if(S.gate[i]===5)note(`Nobody will ever pass for ${GATE[i][0].toLowerCase()} again. ${SIN[i]} works twice as hard.`)},
  saint(){const c=saintCost();if(!heaven()||S.inf<c)return;S.inf-=c;S.hope=100;S.saints++},
- refuse(){if(!heaven())return;S.inf+=rumor()*2.5;S.hope=Math.max(0,S.hope-3)},
+ mach(){if(!heaven()||S.mach>4||S.inf<machCost())return;S.inf-=machCost();S.mach++;if(S.mach>4&&S.sa>=0&&S.sa<50)S.sa=50;note(`${MACH[S.mach-1][0]}: installed. ${MACH[S.mach-1][2]}`)},sa(n){S.sa=n},
+ refuse(){if(!heaven())return;S.inf+=rumor()*2.5;S.hope=Math.max(hopeMin(),S.hope-3)},
  judge(k){if(S.app<0)return;const a=APPL[S.app];S.app=-1;S.appT=50+Math.random()*50;if(k){S.conv[a[3]]++;S.ref++;gain(50);note(`${a[0].split(',')[0]} was refused. ${a[4]} ${SIN[a[3]]} is up 5%.`)}else{S.letin++;S.hope=100;S.exp=Math.max(0,S.exp-25);note(`${a[0].split(',')[0]} was let in, and everybody saw it. Hope is full.`)}},
- relic(i){const c=RELIC[i][3],m=relicCash(i);if(S.relic[i]||!relicOpen(i)||S[m]<c)return;S[m]-=c;S.relic[i]=1;note(`${RELIC[i][0]}: yours for good. Influence and torment +8%.`)},
+ relic(i){const c=RELIC[i][3],m=relicCash(i);if(S.relic[i]||!relicOpen(i)||S[m]<c)return;S[m]-=c;S.relic[i]=1;note(`${RELIC[i][0]}: yours for good. ${RELIC[i][4]}`)},
  deep(){if(!crackOpen())return;S.deep=1;S.tab='deep';note('There is a floor under hell. This is where the souls go when there is nothing left to take.')},
  dig(){const c=digCost();if(!S.deep||S.echo<c||S.depth>=12)return;S.echo-=c;S.depth++;note('Ticket '+S.depth+': '+FINDS[S.depth-1])},
  old(i){const c=oldCost(i);if(!S.deep||S.echo<c||S.old[i]>=OLD[i][4])return;S.echo-=c;S.old[i]++},
@@ -471,18 +535,18 @@ const act={
  cover(){const c=cover();if(S.inf<c||S.rank<1)return;S.inf-=c;S.exp=Math.max(0,S.exp-45)},
  at(n){S.at=n},
  fix(){const c=fixCost();if(S.inf<c||S.rank<2)return;S.inf-=c;S.fix++},
- rank(){if(S.rank>6||S.inf<rankCost())return;S.inf-=rankCost();note(RANKS[S.rank][2]);S.rank++;if(S.rank<7)S.ops[S.rank]+=10*S.old[3];if(S.rank===3&&S.perk[27]&&!rules())S.gate=S.gate.map(()=>1)},
+ rank(){if(S.rank>6||S.inf<rankCost())return;S.inf-=rankCost();note(`${RANKS[S.rank][2]} Influence +${ch(5)?45:25}%.${S.rank<6?` You can now hire: ${OPS[S.rank+1][0].toLowerCase()}.`:''}`);S.rank++;if(S.rank===3&&S.perk[25])S.mach=2;if(S.rank<7)S.ops[S.rank]+=10*S.old[3];if(S.rank===3&&S.perk[27]&&!rules())S.gate=S.gate.map(()=>1)},
  down(){if(S.rank<7||S.hell)return;S.hell=1;S.tab='hell';S.ev=-1;S.evT=80;S.tor=20;S.q=S.perk[7]?2:0;note('They took the masks off, and there were no faces under them. “Everyone you recruited is downstairs,” said Wrath. “Come and see.”')},
  div(i){if(!opened(i))return;const n=S.div[i],k=count(DIV[i][2],n,S.tor),c=cost(DIV[i][2],n,k);if(S.tor<c)return;S.tor-=c;S.div[i]+=k},
- slam(){if(!S.div[0])return;S.rage=Math.min(100,S.rage+(sp(0,0)?27:9));const o=divOut(),v=j=>o.A.includes(j);earn(Math.max(1,o[0]*.25+(v(5)?o[6]*.25:0)));if(v(0))S.pot+=o[1]*5},
+ slam(){if(!S.div[0])return;S.rage=Math.min(100,S.rage+(sp(0,0)?27:9));const o=divOut(),v=j=>o.A.includes(j);earn(slamPay(o));if(v(0))S.pot+=o[1]*5},
  vault(){if(S.pot<=0)return;if(active().includes(10)&&potMul()>=3)S.bonus=30;earn(payout());S.pot=0;S.potT=0},
  feed(){S.feed=S.feed?0:1},spot(){S.spot=S.spot?0:1},pair(n){S.pair=n},pair2(n){S.pair2=n},
  spec(x){const i=x/10|0,k=x%10,b=1<<k;if(S.div[i]<specLv())return;if(S.spec[i]&b){S.spec[i]&=~b;return}
   const has=[0,1,2].filter(j=>S.spec[i]>>j&1),room=S.perk[9]?2:1;if(has.length>=room){S.spec[i]&=~(1<<has[0]);S.train[i]=15}S.spec[i]|=b},
  ven(j){if(S.ven[j]){S.ven[j]=0;return}if(!venOk(j)||!slots())return;const n=cartels(active()).length,on=running();if(on.length>=slots())S.ven[on[0]]=0;S.ven[j]=1+Math.max(0,...S.ven);S.vs[j]=1;const c=cartels(active());if(c.length>n)note(`${c[c.length-1].map(i=>SIN[i]).join(', ')} have formed a cartel. All three work ×${S.perk[14]?3:2}.`)},
  quota(){if(!S.hell||S.q>6||S.tor<quota())return;S.tor-=quota();S.q++;note(S.q<7?`Quota met. ${SIN[S.q]} is open.`+([2,4,6].includes(S.q)?' You can run another pact.':''):'All seven quotas are met. Hell is yours to take, if you want it.')},
- perk(i){const c=perkCost(i);if(S.shares<c||(S.perk[i]&&!PERK[i][3]))return;S.shares-=c;S.perk[i]++;if(i===27&&heaven()&&!rules())S.gate=S.gate.map(()=>1)},
- take(p){if(S.q<7)return;const o=S,n=newShares();S=fresh();S.shares=o.shares+n;S.perk=o.perk;S.runs=o.runs+1;S.patron=p;S.patron2=o.patron;S.buy=o.buy;S.at=o.at;S.tab='board';S.anew=1;if(S.perk[4])S.rank=3;if(S.perk[4]&&S.perk[27])S.gate=S.gate.map(()=>1);if(S.perk[28])S.lev=Math.floor(o.lev/3);
+ perk(i){const c=perkCost(i);if(S.shares<c||(S.perk[i]&&!PERK[i][3]))return;S.shares-=c;S.perk[i]++;if(i===27&&heaven()&&!rules())S.gate=S.gate.map(()=>1);if(i===25&&heaven())S.mach=Math.max(2,S.mach)},
+ take(p){if(S.q<7)return;const o=S,n=newShares();S=fresh();S.shares=o.shares+n;S.perk=o.perk;S.runs=o.runs+1;S.patron=p;S.patron2=o.patron;S.buy=o.buy;S.at=o.at;S.tab='board';S.anew=1;S.sa=o.sa;S.tour=o.tour;if(S.perk[4])S.rank=3;if(S.perk[4]&&S.perk[25])S.mach=2;if(S.perk[4]&&S.perk[27])S.gate=S.gate.map(()=>1);if(S.perk[28])S.lev=Math.floor(o.lev/3);
   for(const k of ['aw','deep','echo','depth','old','share','vs','relic','stain','wash','born','jobs','ref','letin'])S[k]=o[k];for(let i=0;i<=S.rank;i++)S.ops[i]=10*S.old[3];if(S.perk[11]){S.spec=o.spec;S.ven=o.ven}
   note(`The company is yours. ${SIN[p]} is paying for the next society.`)}};
 /* commendations: name, how to earn it, test. Each is worth 3% to influence and torment, for good */
@@ -519,6 +583,8 @@ const fp=n=>f(n).replace(/\.0+(?=\D|$)/,'');
 const time=s=>!isFinite(s)||s>3.6e5?'':s<60?Math.ceil(s)+'s':s<3600?Math.ceil(s/60)+' min':(s/3600).toFixed(1)+' h';
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const chance=p=>p>=.1?`${(p*100).toFixed(0)}%`:p>=.01?`${(p*100).toFixed(1)}%`:`1 in ${1/p<1e5?Math.round(1/p).toLocaleString('en'):f(1/p)}`;
+/* the same, for a share that is nearly everyone */
+const chance1=p=>p>.999?'Nearly all':p>.99?(p*100).toFixed(1)+'%':(p*100).toFixed(0)+'%';
 const still0=matchMedia('(prefers-reduced-motion:reduce)');
 /* the building, from the top: heaven, the society, hell, the wash. Each floor is 520 tall. */
 const X=[150,262,374,486,598,710,822],EL=932,VH=520,V0=-560,H0=560,D0=1120,DOOR=474;
@@ -581,11 +647,13 @@ const RSOC=[
  ()=>arch(486,58,8,150,'#7d0c14')+L_('M486 8V150M428 70H544M428 110H544M452 150L486 70L520 150','#160808',4)+C_(486,58,17,'#ff5a3c','class="fl"')+arch(486,58,8,150,'none','stroke="#5a4632" stroke-width="7"'),
  ()=>[92,106,120,134,858,872,886,900].map((x,k)=>{const h=[120,96,74,56,56,74,96,120][k];return L_(`M${x} 170V${170-h}`,'#cdbfa3',7)+C_(x-3,170-h,5,'#d9ceb4')+C_(x+3,170-h,5,'#d9ceb4')}).join(''),
  ()=>`<g class="fl">${C_(486,232,172,'none','stroke="#b3131f" stroke-width="5"')}${C_(486,232,154,'none','stroke="#b3131f" stroke-width="2"')}${L_([0,3,6,2,5,1,4].map((k,n)=>{const a=k*2*Math.PI/7-Math.PI/2;return (n?'L':'M')+(486+154*Math.cos(a)).toFixed(0)+' '+(232+154*Math.sin(a)).toFixed(0)}).join('')+'Z','#b3131f',4)}</g>`];
+/* every relic you own can be pressed, and pointed at from the Book */
+const rel=(i,s)=>S.relic[i]?`<g class="rel" data-r="${i}" data-a="show:${i}">${s}</g>`:'';
 const candle=x=>S.relic[1]?P_(`M${x-9} 384V362L${x-11} 350H${x-7}V338H${x-3}V334H${x+1}V336H${x+5}V342H${x+9}V384Z`,'#b8a58a')+[-9,-5,-1,3,7].map((d,k)=>P_(`M${x+d} ${[338,326,322,324,330][k]}q3 6 0 10q-3-4 0-10z`,'#ffcf6a','class="fl"')).join(''):P_(`M${x-5} 384V350h10v34z`,'#cdbfa3')+P_(`M${x} 330Q${x+7} 342 ${x} 350Q${x-7} 342 ${x} 330Z`,'#ffcf6a','class="fl"');
 const socBg=()=>mirror('b1',`<defs><radialGradient id="gl" cx=".486" cy=".72" r=".62"><stop stop-color="#743a1c"/><stop offset=".55" stop-color="#341613"/><stop offset="1" stop-color="#0d0608"/></radialGradient></defs><path fill="url(#gl)" d="M0-20h1000v540H0z"/>${[94,206,318,430,542,654,766,878].map(x=>P_(`M${x-7}-20h14v420h-14z`,'#0d0608')+P_(`M${x-7}-20h4v420h-4z`,'#3d1f18')).join('')}${[150,262,374,486,598,710,822].map(x=>L_(`M${x-56} 34Q${x-50}-16 ${x} -20Q${x+50}-16 ${x+56} 34`,'#0d0608',9)).join('')}`)
- +(S.relic[7]?RSOC[7]():'')+(S.relic[5]?RSOC[5]():arch(486,58,8,150,'#101a26','stroke="#3b2a22" stroke-width="7"')+C_(500,52,15,'#cfc7b0')+P_('M428 120Q456 100 486 116T544 108V150H428Z','#090d14')+L_('M486 8V150M428 84H544','#1c1210',4))
- +[0,2,3,6].map(i=>S.relic[i]?RSOC[i]():'').join('')
- +P_('M2 196h92v288H2z','#0d0608')+arch(48,38,204,DOOR,'#241a22')+P_('M10 474L86 474L70 300H26Z','#e9d9a8','opacity=".1"')+C_(48,232,6,'#ffcf6a','class="fl"');
+ +rel(7,RSOC[7]())+(S.relic[5]?rel(5,RSOC[5]()):arch(486,58,8,150,'#101a26','stroke="#3b2a22" stroke-width="7"')+C_(500,52,15,'#cfc7b0')+P_('M428 120Q456 100 486 116T544 108V150H428Z','#090d14')+L_('M486 8V150M428 84H544','#1c1210',4))
+ +[0,2,3,6].map(i=>rel(i,RSOC[i]())).join('')
+ +'<g id="t-in">'+P_('M2 196h92v288H2z','#0d0608')+arch(48,38,204,DOOR,'#241a22')+P_('M10 474L86 474L70 300H26Z','#e9d9a8','opacity=".1"')+C_(48,232,6,'#ffcf6a','class="fl"')+'</g>';
 /* hell: colours follow torment income */
 const tongues=()=>{let d='M0 262';for(let i=0;i<14;i++){const x=i*72,h=[90,130,70,150,100][i%5];d+=`Q${x+8} ${262-h*.45} ${x+30} ${262-h}Q${x+40} ${262-h*.5} ${x+72} 262`}return d+'V420H0Z'};
 const RHELL=[
@@ -596,28 +664,30 @@ const RHELL=[
  ()=>[[60,60,22],[206,40,16],[318,86,20],[654,60,24],[766,36,15],[876,70,18]].map(([x,y,r])=>P_(`M${x-r} ${y}Q${x} ${y-r*1.3} ${x+r} ${y}Q${x} ${y+r*1.5} ${x-r} ${y}Z`,'#3b0a08')+P_(`M${x-r*.8} ${y}Q${x} ${y-r*.8} ${x+r*.8} ${y}Q${x} ${y+r} ${x-r*.8} ${y}Z`,'#080101')+P_(`M${x-r*.7} ${y-2}h${r*1.4}l${-r*.2} ${r*.3}l${-r*.25} ${-r*.3}l${-r*.25} ${r*.3}l${-r*.25} ${-r*.3}l${-r*.25} ${r*.3}z`,'#d9ceb4')).join(''),
  ()=>P_('M326 40Q486-80 646 40Q486 160 326 40Z','#1a0403')+P_('M344 40Q486-60 628 40Q486 140 344 40Z','#f2d27a')+C_(486,40,48,'#c22a12')+P_('M486-6Q502 40 486 86Q470 40 486-6Z','#0a0101')+C_(470,20,7,'#fff3c0')];
 const hellBg=()=>`<g transform="translate(0 ${H0})">`+mirror('b2',`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop id="h0"/><stop offset="1" id="h1"/></linearGradient></defs><path fill="url(#g)" d="M0-60h1000v600H0z"/><path d="M60-60h70l-14 180 10 180H56l12-180zM330-60h50l-10 200 14 160h-64l16-160zM640-60h64l-18 190 16 170h-70l18-170zM860-60h60l-8 180 14 180h-74l14-180z" fill="#120304" opacity=".5"/><g id="fire"><path id="h2" d="${tongues()}"/></g><g id="lava"><path id="h3" d="M0 240Q120 180 240 226T500 204T760 226T1000 190V540H0Z"/><path id="h4" d="M0 290Q140 250 280 284T560 268T820 286T1000 256V540H0Z"/></g><path d="M0-60H1000V34L960 18L930 92L898 20L820 32L790 70L764 22L640 16L612 48L580 14L430 18L404 64L372 18L250 24L214 88L186 22L110 28L78 104L46 24L0 46Z" fill="#0f0304"/>`)
- +[5,3,1,0,2,4].map(i=>S.relic[8+i]?RHELL[i]():'').join('')+'</g>';
+ +[5,3,1,0,2,4].map(i=>rel(8+i,RHELL[i]())).join('')+'</g>';
 /* heaven: too clean, and nearly everyone is walking to it */
 const RHEAV=[
  ()=>[...Array(13)].map((_,k)=>C_(214+k*18,116-Math.sin(k/12*Math.PI)*54,10,'none','stroke="#a98a34" stroke-width="2.500"')+L_(`M${206+k*18} ${106-Math.sin(k/12*Math.PI)*54}l16 20m0-20l-16 20`,'#a98a34',2)).join(''),
  ()=>[560,690,820,950].map(x=>P_(`M${x-34} 440h68v-26h-68z`,'#8f897a')+P_(`M${x-26} 414C${x-30} 340 ${x-28} 290 ${x-14} 272C${x-14} 250 ${x-8} 240 ${x} 240C${x+8} 240 ${x+14} 250 ${x+14} 272C${x+28} 290 ${x+30} 340 ${x+26} 414Z`,'#d6d0c0')+P_(`M${x} 240C${x+8} 240 ${x+14} 250 ${x+14} 272C${x+28} 290 ${x+30} 340 ${x+26} 414H${x+6}C${x+10} 340 ${x+8} 290 ${x} 240Z`,'#8f897a','opacity=".7"')+P_(`M${x-9} 250L${x-3} 256L${x+3} 248L${x+9} 254L${x+8} 272L${x-1} 266L${x-8} 274Z`,'#a49d8c')+P_(`M${x-22} 300Q${x-60} 270 ${x-54} 220Q${x-34} 260 ${x-14} 282ZM${x+22} 300Q${x+60} 270 ${x+54} 220Q${x+34} 260 ${x+14} 282Z`,'#c5beac')).join(''),
  ()=>P_('M118 180h64v300q-8 16 6 34l-8 30h-52l6-40q-14-14-16-24z','#f7f2e4')+L_('M118 180h64','#7a6a44',8)+[...Array(19)].map((_,k)=>L_(`M128 ${198+k*15}h${30+k*7%18}`,'#4a3d2c',2)).join('')+P_('M150 330l22 8-20 10z','#8f1020'),
  ()=>C_(740,110,72,'#17120c')+C_(740,110,78,'none','stroke="#fff6d8" stroke-width="5" class="fl"')];
+/* the prayer line: a tape machine on a cloud. The horn arrives with the later parts */
+const mach=()=>!S.mach?'':`<g id="t-mach">${C_(520,196,24,'#f5eedb')+C_(556,204,28,'#fbf5e6')+C_(594,198,22,'#e2d8bf')}${P_('M500 92h112v98H500z','#4a3d2c')+P_('M507 99h98v84h-98z','#7a6a44')}${[530,582].map(x=>`<g class="reel" style="transform-origin:${x}px 126px">${C_(x,126,19,'#2a2118')+C_(x,126,5,'#d8cdb2')+[0,120,240].map(a=>C_(x+11*Math.cos(a*Math.PI/180),126+11*Math.sin(a*Math.PI/180),4,'#d8cdb2')).join('')}</g>`).join('')}${L_('M530 106H582M511 126V152H601V126','#2a2118',2.5)+P_('M514 164h50v11h-50z','#2a2118')+C_(590,169,6.5,'#c4121f','class="fl"')}${S.mach>1?P_('M612 116L664 84V160L612 132Z','#a98a34')+P_('M664 84q14 38 0 76q-9-38 0-76z','#5a4a20'):''}${S.mach>3?P_('M500 116L448 84V160L500 132Z','#a98a34')+P_('M448 84q-14 38 0 76q9-38 0-76z','#5a4a20'):''}${S.mach>4?L_('M556 92V60M534 70L556 46L578 70','#a98a34',5)+C_(556,38,9,'#fff8e2','class="fl"'):''}</g>`;
 const heavBg=()=>`<g transform="translate(0 ${V0})">`+mirror('b0',`<defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${S.relic[17]?'#4d483e':'#b7ad93'}"/><stop offset="1" stop-color="${S.relic[17]?'#a89f8a':'#efe7d0'}"/></linearGradient></defs><path fill="url(#gh)" d="M0-60h1000v600H0z"/><path d="M0 330Q80 270 170 310Q240 250 340 300Q430 250 520 306Q620 250 720 300Q820 250 900 306Q960 280 1000 320V540H0Z" fill="#d8cfb6"/><path d="M0 400Q90 350 190 384Q300 340 400 382Q520 346 620 386Q740 344 850 386Q940 360 1000 392V540H0Z" fill="#e9e1cb"/>`)
- +(S.relic[17]?RHEAV[3]():C_(740,110,58,'#fff8e2')+[...Array(12)].map((_,k)=>L_(`M${740+74*Math.cos(k*.5236)} ${110+74*Math.sin(k*.5236)}L${740+(k%2?104:122)*Math.cos(k*.5236)} ${110+(k%2?104:122)*Math.sin(k*.5236)}`,'#fff8e2',5)).join(''))
+ +(S.relic[17]?rel(17,RHEAV[3]()):C_(740,110,58,'#fff8e2')+[...Array(12)].map((_,k)=>L_(`M${740+74*Math.cos(k*.5236)} ${110+74*Math.sin(k*.5236)}L${740+(k%2?104:122)*Math.cos(k*.5236)} ${110+(k%2?104:122)*Math.sin(k*.5236)}`,'#fff8e2',5)).join(''))
  +[...Array(9)].map((_,k)=>P_(`M322 300L${[-60,40,140,230,420,520,640,780,960][k]}-60h${[60,50,40,34,34,40,50,60,70][k]}Z`,'#fffaf0','opacity=".28"')).join('')
  +[[30,250,70],[104,170,50],[560,210,46],[626,130,40],[690,240,60],[900,180,50],[968,120,60]].map(([x,y,w])=>P_(`M${x-w} 420V${y+60}L${x-w*.6} ${y+30}V${y}L${x-w*.4} ${y-56}L${x-w*.2} ${y}V${y+30}L${x} ${y-10}L${x+w*.3} ${y+30}V${y+14}L${x+w*.5} ${y-30}L${x+w*.7} ${y+14}V${y+60}L${x+w} ${y+80}V420Z`,'#c9bfa4','opacity=".75"')).join('')
  +[[80,452,74],[160,464,52],[520,456,66],[600,466,50],[780,458,72],[880,466,56],[980,456,70]].map(([x,y,r])=>C_(x,y-20,r*.7,'#f5eedb')+C_(x+r*.7,y,r*.55,'#e2d8bf')+C_(x-r*.6,y,r*.5,'#fbf5e6')).join('')
- +P_('M196 470V130h40v340zM408 470V130h40v340z','#a69c84')+P_('M224 470V130h12v340zM436 470V130h12v340z','#7f765f')+P_('M186 130h60v-22h-60zM398 130h60v-22h-60z','#c9bfa6')
+ +mach()+'<g id="t-gate">'+P_('M196 470V130h40v340zM408 470V130h40v340z','#a69c84')+P_('M224 470V130h12v340zM436 470V130h12v340z','#7f765f')+P_('M186 130h60v-22h-60zM398 130h60v-22h-60z','#c9bfa6')
  +P_('M236 470V170Q322 70 408 170V470Z','#fffaf0')+L_('M322 118V470M250 470V156M268 470V142M286 470V130M304 470V122M340 470V122M358 470V130M376 470V142M394 470V156M236 220H408M236 330H408','#4a3d2c',5)+C_(322,275,20,'#a98a34')+P_('M316 268h12l-4 8 5 14h-14l5-14z','#4a3d2c')
- +(admit()<.02?P_('M306 262h32v34h-32z','#7a6a44')+L_('M240 210L404 420M404 210L240 420','#4a3d2c',8):'')
+ +(admit()<.02?P_('M306 262h32v34h-32z','#7a6a44')+L_('M240 210L404 420M404 210L240 420','#4a3d2c',8):'')+'</g>'
  +P_('M-1000 470H40V520H-1000ZM90 470H2000V542H-1000V520H60Z','#cfc5ab')+P_('M90 470H2000V482H90ZM-1000 470H20V482H-1000Z','#fbf5e6')+P_('M14 470H96L86 520L84 542H26L24 520Z','#17100d')+L_('M14 470L24 520L26 542M96 470L86 520L84 542','#7f765f',5)
- +[0,1,2].map(i=>S.relic[14+i]?RHEAV[i]():'').join('')+(S.app>=0?`<g role="button" tabindex="0" data-a="judge" aria-label="Someone at the gate">${C_(510,392,54,'transparent','class="hit"')}<g class="fl">${P_('M510 326l13 20h-8v22h-10v-22h-8z','#8f1020','transform="rotate(180 510 347)"')}</g><g transform="translate(510 472) scale(1.500)">${P_('M-9 0L-11-26Q-10-36 0-37Q10-36 11-26L9 0Z','#6b6256')+C_(0,-43,7,'#d9c4ad')+P_('M-8-45Q0-54 8-45L7-40Q0-46-7-40Z','#3b332b')}</g></g>`:'')+'</g>';
+ +[0,1,2].map(i=>rel(14+i,RHEAV[i]())).join('')+(S.app>=0?`<g role="button" tabindex="0" data-a="judge" aria-label="Someone at the gate">${C_(510,392,54,'transparent','class="hit"')}<g class="fl">${P_('M510 326l13 20h-8v22h-10v-22h-8z','#8f1020','transform="rotate(180 510 347)"')}</g><g transform="translate(510 472) scale(1.500)">${P_('M-9 0L-11-26Q-10-36 0-37Q10-36 11-26L9 0Z','#6b6256')+C_(0,-43,7,'#d9c4ad')+P_('M-8-45Q0-54 8-45L7-40Q0-46-7-40Z','#3b332b')}</g></g>`:'')+'</g>';
 /* the wash */
 const deepBg=()=>`<g transform="translate(0 ${D0})">`+mirror('b3',`<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a1412"/><stop offset="1" stop-color="#2c4640"/></linearGradient></defs><path fill="url(#gd)" d="M0-60h1000v620H0z"/>${[...Array(9)].map((_,r)=>L_(`M0 ${20+r*50}H1000`,'#0a1412',2)+L_([...Array(17)].map((_,c)=>`M${c*62+(r%2)*31} ${20+r*50}v50`).join(''),'#0a1412',2)).join('')}<path d="M0-60h1000v64Q500 60 0 4z" fill="#050a09"/>`)
  +L_('M58-60V120Q58 180 120 200L300 250','#50695f',26)+L_('M58-60V120Q58 180 120 200L300 250','#7d998d',8)+L_('M700 250L900 200Q975 180 975 120V-60','#50695f',26)+L_('M700 250L900 200Q975 180 975 120V-60','#7d998d',8)
  +L_('M110 74Q500 112 890 74','#7d998d',3)+[176,226,276,724,774,824].map((x,k)=>{const y=[82,87,91,91,87,82][k];return L_(`M${x} ${y-6}v14`,'#cfd8cc',2.5)+P_(`M${x-9} ${y+8}Q${x} ${y+2} ${x+9} ${y+8}Q${x+11} ${y+22} ${x+5} ${y+30}Q${x+19} ${y+36} ${x+18} ${y+62}L${x+12} ${y+128}Q${x+8} ${y+152} ${x} ${y+154}Q${x-8} ${y+152} ${x-12} ${y+128}L${x-18} ${y+62}Q${x-19} ${y+36} ${x-5} ${y+30}Q${x-11} ${y+22} ${x-9} ${y+8}Z`,'#b9c4b6')+P_(`M${x+2} ${y+5}Q${x+9} ${y+4} ${x+9} ${y+10}Q${x+11} ${y+22} ${x+5} ${y+30}Q${x+19} ${y+36} ${x+18} ${y+62}L${x+12} ${y+128}Q${x+8} ${y+152} ${x} ${y+154}Q${x+8} ${y+80} ${x+2} ${y+5}Z`,'#63786e')+L_(`M${x-17} ${y+54}L${x+17} ${y+64}M${x-16} ${y+84}L${x+16} ${y+76}M${x-13} ${y+108}L${x+13} ${y+116}M${x-6} ${y+17}Q${x} ${y+13} ${x+6} ${y+17}`,'#3f5249',2.5)}).join('')
- +C_(500,250,196,'#1b2b27')+C_(500,250,182,'#5d776c')+C_(500,250,160,'#050a09')+`<g id="drum" transform="translate(500 250)">${C_(0,0,150,'#0c1b18')}${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a})">${P_('M-11-150h22l-5 54h-12z','#5d776c')}${C_(40,-88,7,'#050a09')}${C_(70,-54,7,'#050a09')}</g>`).join('')}</g>`+P_('M350 290Q420 262 500 290T650 290A160 160 0 0 1 350 290Z','#7fb3a4','opacity=".55"')+L_('M392 160A150 150 0 0 1 470 106','#cfe6dc',7,'opacity=".6"')
+ +C_(500,250,196,'#1b2b27')+C_(500,250,182,'#5d776c')+C_(500,250,160,'#050a09')+`<g id="t-drum">${C_(500,250,150,'transparent')}</g><g id="drum" transform="translate(500 250)">${C_(0,0,150,'#0c1b18')}${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a})">${P_('M-11-150h22l-5 54h-12z','#5d776c')}${C_(40,-88,7,'#050a09')}${C_(70,-54,7,'#050a09')}</g>`).join('')}</g>`+P_('M350 290Q420 262 500 290T650 290A160 160 0 0 1 350 290Z','#7fb3a4','opacity=".55"')+L_('M392 160A150 150 0 0 1 470 106','#cfe6dc',7,'opacity=".6"')
  +P_('M-1000 440H2000V600H-1000Z','#0d1a17')+P_('M-1000 440H2000V452H-1000Z','#7d998d')
  +(S.old[0]?`<g transform="translate(860 430)">${P_('M-50-40Q-50 8 0 8Q50 8 50-40Z','#8a7a58')+P_('M-50-40Q-54-86-16-86V-40Z','#6d5f42')+L_('M-46 14Q0 32 46 14','#8a7a58',6)}</g>`:'')+(S.old[1]?P_('M96 300h120v24H96zM96 336h120v24H96z','#a8c9bd')+P_('M84 288h14v152H84zM214 288h14v152h-14z','#50695f')+P_('M140 324h34v12h-34z','#cfd8cc')+P_('M146 360q-6 26 4 60q16-30 10-60z','#8f1020'):'')
  +(S.old[2]?[0,1,2,3].map(i=>P_(`M${250+i*5} ${424-i*15}h64v14h-64z`,i%2?'#cfd8cc':'#7c9187')).join(''):'')+(S.old[3]?[740,784].map(x=>P_(`M${x-16} 440L${x-14} 384Q${x} 370 ${x+14} 384L${x+16} 440Z`,'#cfd8cc')+C_(x,364,10,'#caa98f')+P_(`M${x-14} 364Q${x} 338 ${x+14} 364L${x+10} 358H${x-10}Z`,'#e6ece2')).join(''):'')+'</g>';
@@ -635,18 +705,18 @@ const shaft=y=>P_(`M${EL-58} ${y+206}h116v274h-116z`,'#6d4f1e')+P_(`M${EL-58} ${
 const pit=()=>P_(`M${EL-58} 206h116v80l-22 16-26-12-18 20-24-14-26 10z`,'#6d4f1e')+P_(`M${EL-46} 246h92v40l-20 14-24-12-18 18-30-14z`,'#050304')+P_(`M${EL-58} 370l14 10-6 40 8 56h-16zM${EL+58} 380l-12 6 4 34-8 56h16z`,'#4a3412')
  +P_(`M${EL-70} 472L${EL-48} 462L${EL-20} 470L${EL+8} 460L${EL+36} 469L${EL+72} 462V${H0+60}L${EL+44} ${H0+34}L${EL+20} ${H0+64}L${EL-8} ${H0+32}L${EL-34} ${H0+62}L${EL-70} ${H0+30}Z`,'#050203')+P_(`M${EL-52} 520L${EL-30} 488L${EL} 500L${EL+30} 484L${EL+54} 520V${H0+10}H${EL-52}Z`,'#a82a0c','class="fl"');
 let sceneSig='',figs=[],lifts;
-const scene=()=>{const sig=[S.rank,S.q,S.hell,ui.sin,S.runs,S.pit,S.deep,S.old.map(x=>+!!x),crackOpen(),S.relic,S.app,heaven()&&admit()<.02].join();if(sig===sceneSig)return;sceneSig=sig;
+const scene=()=>{const sig=[S.rank,S.q,S.hell,ui.sin,S.runs,S.pit,S.deep,S.old.map(x=>+!!x),crackOpen(),S.relic,S.mach,S.app,heaven()&&admit()<.02].join();if(sig===sceneSig)return;sceneSig=sig;
  const fig=(i,h)=>{const on=h?opened(i):i<S.rank;return `<g role="button" tabindex="0" data-a="fig:${h?i+7:i}" aria-label="${h&&on?SIN[i]:'Chair '+(i+1)+(on?', watching':', empty')}" transform="translate(${X[i]} ${(h?H0:0)+390})"><rect class="hit" x="-55" y="-262" width="110" height="340" fill="transparent"/><g class="bod">${h&&on?DEMON[i]():h?hood(i,0):hood(i,on)}</g></g>`};
  const table=(y,a,b)=>P_(`M-1000 ${y+388}H${EL-66}V${y+474}H-1000Z`,a)+P_(`M-1000 ${y+384}H${EL-64}V${y+397}H-1000Z`,b)+P_(`M-1000 ${y+397}H${EL-66}V${y+403}H-1000Z`,'#000','opacity=".4"');
  const room=(x,i)=>{const on=i<rooms();return P_(`M${x-24} 474V424Q${x} 402 ${x+24} 424V474Z`,on?'#8a6524':'#1d0f0c')+P_(`M${x-18} 474V427Q${x} 410 ${x+18} 427V474Z`,'#ff9a3c')+P_(`M${x-18} 474V427Q${x} 410 ${x+18} 427V474Z`,'#1a0503','opacity=".55"')+`<g id="leaf${i}">${P_(`M${x-18} 474V427Q${x} 410 ${x+18} 427V474Z`,on?ROBE[i]:'#120808')+L_(`M${x} 419V474`,'#000',2,'opacity=".5"')+C_(x+6,448,2.6,on?'#ffcf6a':'#2b1712')}</g>`};
  const floor=(y,c,e)=>P_(`M-1000 ${y+474}H2000V${y+520}H-1000Z`,c)+P_(`M-1000 ${y+474}H2000V${y+478}H-1000Z`,e);
  heatWas=-1;
  $('scene').innerHTML=hellBg()+(S.deep?deepBg():'')+socBg()+P_(`M-1000 520H2000V${H0-58}H-1000Z`,'#050203')+floor(0,'#0f0708','#3d1f18')+floor(H0,'#0f0303','#6d2015')
- +(S.pit&&S.hell?pit():P_(`M${EL-46} 300h92v${H0-40}h-92z`,'#050304')+shaft(0)+shaft(H0))
+ +(S.pit&&S.hell?pit():P_(`M${EL-46} 300h92v${H0-40}h-92z`,'#050304')+shaft(0)+shaft(H0))+`<g id="t-lift">${P_(`M${EL-58} ${H0+4}h116v470h-116z`,'transparent')}</g>`
  +(S.deep||crackOpen()?P_(`M8 ${H0+520}L20 ${H0+484}L36 ${H0+494}L52 ${H0+478}L74 ${H0+492}L92 ${H0+482}L108 ${H0+520}Z`,'#030605')+L_(`M20 ${H0+484}L36 ${H0+494}L52 ${H0+478}L74 ${H0+492}L92 ${H0+482}`,'#a8c9bd',4,'class="fl"'):'')
  +`<g id="lift" ${S.pit&&S.hell?'visibility="hidden"':''}>${P_('M-2-600h4v480h-4z','#4a4038')+P_('M-42-128h84v128h-84z','#8a6524')+P_('M-35-120h70v114h-70z','#2b1a0c')+C_(0,-106,6,'#ffcf6a')}</g>`
  +(heaven()?heavBg():'')+(S.hell?'':P_(`M${EL-46} 246h45v228h-45zM${EL+1} 246h45v228h-45z`,'#5a4119')+L_(`M${EL-38} 258h29v204h-29zM${EL+9} 258h29v204h-29zM${EL-24} 300v120M${EL+24} 300v120`,'#2f210c',4)+(S.rank<7?P_(`M${EL-12} 216h24l-12 18z`,'#2b1a0c'):''))
- +X.map((_,i)=>fig(i,0)).join('')+table(0,'#1f100d','#5a3320')+(S.relic[4]?RSOC[4]():'')+X.map(room).join('')+[206,318,430,542,654,766].map(candle).join('')
+ +X.map((_,i)=>fig(i,0)).join('')+table(0,'#1f100d','#5a3320')+rel(4,RSOC[4]())+X.map(room).join('')+(c=>S.relic[1]?rel(1,c):c)([206,318,430,542,654,766].map(candle).join(''))
  +(S.hell?X.map((_,i)=>fig(i,1)).join('')+table(H0,'#170404','#4a130c')+X.map((x,i)=>opened(i)?P_(`M${x-53} ${H0+404}h106v36h-106z`,ui.sin===i?'#fff6dc':'#c9962f')+`<text x="${x}" y="${H0+431}" text-anchor="middle" font-size="27" font-weight="700" font-family="Alegreya,Georgia,serif" fill="#170404" pointer-events="none">${SIN[i]}</text>`:'').join(''):'');
  lifts=$('lift');figs=[...document.querySelectorAll('#scene .bod')].slice(7)};
 /* The people. Before heaven opens they come in off the street. After that they walk to heaven's gate first: most get in,
@@ -723,15 +793,15 @@ const view=()=>{ajar=ajar.map((a,i)=>{const e=$('leaf'+i);if(e)e.style.opacity=a
  if(cam>H0)$('drum')?.setAttribute('transform',`translate(500 250) rotate(${drumA.toFixed(1)})`);
  figs.forEach((e,i)=>{if(pulse[i]>0||e.dataset.p){pulse[i]=Math.max(0,pulse[i]-.07);const s=1+.05*Math.sin(pulse[i]*Math.PI);e.setAttribute('transform',`scale(${s})`);if(pulse[i])e.dataset.p=1;else delete e.dataset.p}})};
 let ft=0;
-const camTo=()=>S.tab==='deep'?D0:S.tab==='heav'?V0:S.tab==='hell'?H0:S.tab==='board'?cam===D0||cam===V0||cam===H0?cam:0:0;
+const camTo=()=>ui.peek!==null?ui.peek:S.tab==='deep'?D0:S.tab==='heav'?V0:S.tab==='hell'?H0:S.tab==='board'?cam===D0||cam===V0||cam===H0?cam:0:0;
 const frame=t=>{requestAnimationFrame(frame);if(document.hidden||t-ft<30)return;const dt=Math.min(.1,(t-ft)/1000);ft=t;
  const to=camTo();if(cam!==to){cam=still0.matches||Math.abs(to-cam)<1?to:cam+(to-cam)*Math.min(1,dt*6);$('scene').setAttribute('viewBox',`0 ${cam.toFixed(1)} 1000 ${VH}`)}
- if(still0.matches){paint(0);return}move(dt);view();paint(dt)};
+ point();if(still0.matches){paint(0);return}move(dt);view();paint(dt)};
 const redraw=()=>{stampT=9;CV.width=0};
 CV.addEventListener('contextrestored',redraw);addEventListener('pageshow',redraw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)redraw()});
 
 /* panels: each piece of markup is replaced only when it changes */
-const ui={board:'',sin:-1,last:0,pick:-1,dlg:'',soc:'ops',hell:'all',open:'',armed:'',msg:''};
+const ui={board:'',sin:-1,last:0,pick:-1,dlg:'',soc:'ops',hell:'all',open:'',armed:'',msg:'',peek:null,tour:null,step:0};
 const memo=new Map(),html=(id,s)=>{if(memo.get(id)===s)return;memo.set(id,s);const e=$(id),a=e.contains(document.activeElement)?document.activeElement.dataset.a:'',code=id==='list'&&$('code')?.value,x=e.scrollLeft;e.innerHTML=s;e.scrollLeft=x;if(code&&$('code'))$('code').value=code;if(a)e.querySelector(`[data-a="${a}"]`)?.focus({preventScroll:true})};
 const seg=(l,on)=>l.map(([a,t])=>`<button data-a="${a}" aria-pressed="${on===a}">${t}</button>`).join('');
 const buy=(a,d,t)=>`<button class="buy" data-a="${a}" data-d="${d}"><span data-t="${t}"></span><small data-t="${t}w"></small></button>`;
@@ -740,14 +810,15 @@ const quick=i=>!S.div[i]?'':i===1?vaultB():i===3?feedB():i===6?spotB():'';
 const pairs=(k,on)=>`<div class="faces lab">${[0,1,2,3,4,6].filter(opened).map(j=>`<button data-a="${k}:${j}" aria-pressed="${on===j}">${face(j)}<small>${SIN[j]}</small></button>`).join('')}</div>`;
 const divCard=i=>`<div class="card ${S.div[i]?'on':'off'}"><span class="seal face">${face(i)}</span><button class="name" data-a="sin:${i}"><strong>${SIN[i]}</strong> <em class="n" data-t="dn${i}"></em><p data-t="di${i}"></p></button><span class="act">${quick(i)}${buy('div:'+i,'div'+i,'dc'+i)}</span><div class="m"><i data-w="dm${i}"></i></div></div>`;
 const JK={inf:'Influence',exp:'Hide',lev:'Leverage',ops:'Recruits',souls:'Souls',rule:'Heaven'};
+const levLine=()=>`<h2>Leverage: ${S.lev}</h2><p>Leverage is something we know about somebody powerful. Each piece adds ${Math.round(levEach()*100)}% influence until your next takeover${S.lev?`, so yours is worth ×${levMul().toFixed(2)}`:'. Some jobs bring it back'}.</p>`;
 const last=a=>a.filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1').replace(/^./,c=>c.toUpperCase());
 const P={
  ops:()=>'<div class="grid wide">'+OPS.map((o,i)=>i>S.rank?'':`<div class="card ${S.ops[i]?'on':'off'}"><span class="seal">${ICON[i]}</span><button class="name" data-a="open:o${i}"><strong>${prom(i)?PROMO[i][1]:o[0]}</strong> <em class="n" data-t="on${i}"></em><p class="joke${ui.open==='o'+i?' open':''}">${o[1]}</p>${PROMO[i]&&S.perk[PROMO[i][0]]&&(!prom(i)||ui.open==='o'+i)?`<p class="pro">${prom(i)?'Promoted':'At '+pAt()+', '+PROMO[i][1]}: ${PROMO[i][2]}</p>`:''}<p data-t="oi${i}"></p></button>${buy('op:'+i,'op'+i,'oc'+i)}<div class="m"><i data-w="om${i}"></i></div></div>`).join('')+'</div>'+(S.rank<7?`<div class="sec"><p>${S.rank<6?'Somebody new will work for you at the next rank.':'One rank left.'}</p></div>`:'')+(S.ch>=0||S.oath.some(Boolean)?`<div class="sec"><p><b>In force: ${[...[S.ch,S.ch2].filter(x=>x>=0).map(x=>CHARTER[x][0]),...S.oath.map((k,i)=>k?OATHS[i][k][0]:'').filter(Boolean)].join(', ')}.</b> <span data-t="ch"></span></p></div>`:''),
  sch:()=>'<div class="grid">'+(SCH.map((_,i)=>i).filter(schOpen).map(i=>`<div class="card"><span class="seal">${ICON[i<7?i:0]}</span><div><strong>${SCH[i][0]}</strong><p>${SCH[i][1]}</p></div>${buy('sch:'+i,'sch'+i,'sc'+i)}</div>`).join('')||'</div><div class="sec"><p>No schemes to run. Hire ten of an operative to unlock theirs.</p>')+'</div>',
- job:()=>S.rank<1?'<div class="sec"><p>Nobody trusts you with a job yet. Take the first rank.</p></div>':S.job>=0?`<div class="sec"><h2>${JOBS[S.job][0]}</h2><p>${JOBS[S.job][3]==='rule'||JOBS[S.job][3]==='exp'?'If it works:':'For'} ${JR[JOBS[S.job][3]](JOBS[S.job])}. <b data-t="jobt"></b></p><div class="m" style="height:14px"><i data-w="job"></i></div><p>${Math.round(JOBS[S.job][2]*100)}% chance it goes wrong and adds 25 exposure.</p></div>`:`<div class="sec"><h2>Who do we send, and where?</h2><p>One job at a time. Leverage lasts until your next takeover${S.lev?`, and you hold ${S.lev}: influence ×${levMul().toFixed(2)}`:''}.</p><div class="pick">${S.offer.map((j,k)=>j<0?'':`<button data-a="job:${k}">${JOBS[j][0]}<small>${JR[JOBS[j][3]](JOBS[j]).replace(/^./,c=>c.toUpperCase())}. Takes ${mmss(JOBS[j][1])}, ${Math.round(JOBS[j][2]*100)}% risk.</small></button>`).join('')}</div></div>`,
+ job:()=>S.rank<1?'<div class="sec"><p>Nobody trusts you with a job yet. Take the first rank.</p></div>':S.job>=0?`<div class="sec"><h2>${JOBS[S.job][0]}</h2><p>${JOBS[S.job][3]==='rule'||JOBS[S.job][3]==='exp'?'If it works:':'For'} ${JR[JOBS[S.job][3]](JOBS[S.job])}. <b data-t="jobt"></b></p><div class="m" style="height:14px"><i data-w="job"></i></div><p>${Math.round(jobRisk(JOBS[S.job])*100)}% chance it goes wrong and adds 25 exposure.</p>${levLine()}</div>`:`<div class="sec"><h2>Who do we send, and where?</h2><p>One job at a time. They carry on while you do other things.</p><div class="pick">${S.offer.map((j,k)=>j<0?'':`<button data-a="job:${k}">${JOBS[j][0]}<small>${JR[JOBS[j][3]](JOBS[j]).replace(/^./,c=>c.toUpperCase())}. Takes ${mmss(jobTime(JOBS[j]))}, ${Math.round(jobRisk(JOBS[j])*100)}% risk.</small></button>`).join('')}</div>${levLine()}</div>`,
  cov:()=>`<div class="sec"><h2>Staying hidden</h2><p data-t="fame"></p>${S.rank>1?`<button data-a="fix" data-d="fix"><span data-t="fix"></span></button>`:'<p>Fixers arrive at the second rank.</p>'}
  <h2>Automatic cover stories</h2>${autoOn()?`<p>Run one as soon as exposure reaches:</p><div class="flex">${seg([['at:45','45%'],['at:70','70%'],['at:90','90%'],['at:0','Never']],'at:'+S.at)}</div><p>If you are short of influence, it takes what you have and still works. <span data-t="cn"></span></p>`:'<p>These unlock at the fifth rank, Keeper of the minutes.</p>'}</div>`,
- heav:()=>`<div class="sec"><p>Whoever heaven refuses comes to us. Write rules that nobody can keep.</p></div>`+GATE.map(([v,l],i)=>`<div class="rule"><div><strong>${v}</strong> <span class="pips" aria-label="${S.gate[i]} of 5 rules">${'●'.repeat(S.gate[i])}${'○'.repeat(5-S.gate[i])}</span>${S.gate[i]?`<p>In force: ${l[S.gate[i]-1]}</p>`:''}<p class="pro">${S.gate[i]<5?'Next: '+l[S.gate[i]]:'Nobody passes.'}</p><p>${SIN[i]} ×${(1+.2*S.gate[i]).toFixed(1)}${S.gate[i]<5?`, then ×${(1.2+.2*S.gate[i]).toFixed(1)}`:''}${S.conv[i]?`. ${S.conv[i]} refused in person, +${5*S.conv[i]}%`:''}</p></div>${S.gate[i]<5?buy('rule:'+i,'rule','rule'):''}</div>`).join(''),
+ heav:()=>`<div class="sec"><p><b data-t="adm"></b> <span data-t="adm2"></span></p></div>`+machine()+`<div class="sec"><h2>Rules</h2></div>`+GATE.map(([v,l],i)=>`<div class="rule"><div><strong>${v}</strong> <span class="pips" aria-label="${S.gate[i]} of 5 rules">${'●'.repeat(S.gate[i])}${'○'.repeat(5-S.gate[i])}</span>${S.gate[i]?`<p>In force: ${l[S.gate[i]-1]}</p>`:''}<p class="pro">${S.gate[i]<5?'Next: '+l[S.gate[i]]:'Nobody passes.'}</p>${S.hell||S.runs?`<p>${SIN[i]} works ×${(1+.2*S.gate[i]).toFixed(1)}${S.gate[i]<5?`, then ×${(1.2+.2*S.gate[i]).toFixed(1)}`:''}${S.conv[i]?`. ${S.conv[i]} refused in person, +${(rl(16)?10:5)*S.conv[i]}%`:''}</p>`:''}</div>${S.gate[i]<5?buy('rule:'+i,'rule','rule'):''}</div>`).join(''),
  all:()=>'<div class="grid wide">'+DIV.map((d,i)=>opened(i)?divCard(i):'').join('')+'</div>'+(S.q<7?`<div class="sec"><p>${SIN[S.q+1]?SIN[S.q+1]+' opens when you deliver the quota.':'Deliver the last quota and you can take the whole company.'}</p></div>`:'')+(S.div[0]?'<div class="sec"><p>Your <span data-t="r3"></span> souls multiply all torment by <span data-t="mul"></span>. Tap a name or a demon for its specialisms.</p></div>':''),
  one:()=>{const i=ui.sin,faces=`<div class="faces">${SIN.map((s,j)=>opened(j)?`<button data-a="sin:${j}" aria-label="${s}" aria-pressed="${j===i}">${face(j)}</button>`:'').join('')}</div>`,lv=specLv(),v=VEN.map((_,j)=>j).filter(j=>VEN[j][0]===i||VEN[j][1]===i);return faces+`<div class="sec"><h2>${SIN[i]}</h2><p>${DIV[i][0]}. ${DIV[i][1]}</p>
  ${HPROMO[i]&&S.perk[HPROMO[i][0]]?`<p class="pro">${hprom(i)?'Active':'At level '+pAt()}, ${HPROMO[i][1].toLowerCase()}: ${HPROMO[i][2]}.</p>`:''}${divCard(i)}
@@ -760,70 +831,115 @@ const P={
  <p data-t="wait"></p><h2 id="spon">Choose your next sponsor</h2><p>Their bonus lasts for the whole of the next society.</p><div class="pick spon">${SIN.map((x,i)=>`<button data-a="pick:${i}" aria-pressed="${ui.pick===i}">${face(i)}<span>${x}<small>${PATRON[i]}</small></span></button>`).join('')}</div>
  <button class="go" data-a="deal" ${ui.pick<0?'disabled':''}>${ui.pick<0?'Choose a sponsor first':'Take over with '+SIN[ui.pick]}</button></div>`},
  perks:()=>`<div class="sec"><h2><span data-t="sh"></span> to spend</h2>${fresh0()?'<p><b>The takeover is complete.</b> Spend your shares here, then start the new society.</p>':''}<p>Shares come from hostile takeovers. Perks are permanent.${[S.patron,S.perk[15]?S.patron2:-1].filter(x=>x>=0).map(x=>` ${SIN[x]} sponsors you: ${PATRON[x][0].toLowerCase()+PATRON[x].slice(1)}`).join('')}</p></div><div class="grid">`+PERK.map((p,i)=>[p,i]).sort((a,b)=>(S.perk[a[1]]&&!a[0][3])-(S.perk[b[1]]&&!b[0][3])||perkCost(a[1])-perkCost(b[1])).map(([p,i])=>`<div class="card ${S.perk[i]?'on':''}" style="grid-template-columns:minmax(0,1fr) auto"><div><strong>${p[0]}</strong>${p[3]&&S.perk[i]?` <em class="n">${S.perk[i]}</em>`:''}<p>${p[1]}</p></div>${S.perk[i]&&!p[3]?'<p>Owned</p>':`<button class="buy" data-a="perk:${i}" data-d="perk${i}">${perkCost(i)} shares</button>`}</div>`).join('')+'</div>',
- relics:()=>`<div class="sec"><h2>Relics</h2><p>${relics()} of ${RELIC.length} found. Each one is kept for good, appears in the building, and adds 8% to influence and torment${relics()?`: ×${relicMul().toFixed(2)} so far`:''}.</p></div><div class="grid">${RELIC.map((r,i)=>[r,i]).filter(([,i])=>S.relic[i]||relicOpen(i)).sort((a,b)=>S.relic[a[1]]-S.relic[b[1]]||a[0][3]-b[0][3]).map(([r,i])=>`<div class="card ${S.relic[i]?'on':''}" style="grid-template-columns:minmax(0,1fr) auto"><div><strong>${r[0]}</strong><p>${r[1]}</p></div>${S.relic[i]?`<button data-a="tab:${['soc','hell','heav'][r[2]]}" ${relicOpen(i)?'':'disabled'}>Look at it</button>`:buy('relic:'+i,'relic'+i,'rl'+i)}</div>`).join('')}</div>${S.hell&&heaven()?'':'<div class="sec"><p>There are more of these on floors you have not reached.</p></div>'}`,
+ relics:()=>`<div class="sec"><h2>Relics</h2><p>You own ${relics()} of ${RELIC.length}. Buy each one once and keep it for good, even after a takeover. It does one thing for you, and you can see it in the building.</p></div><div class="grid">${RELIC.map((r,i)=>[r,i]).filter(([,i])=>S.relic[i]||relicOpen(i)).sort((a,b)=>S.relic[a[1]]-S.relic[b[1]]||a[0][3]-b[0][3]).map(([r,i])=>`<div class="card two ${S.relic[i]?'on':''}"><div><strong>${r[0]}</strong> <em class="w">${['Society','Hell','Heaven'][r[2]]}</em><p class="pro">${r[4]}</p><p class="joke">${r[1]}</p></div>${S.relic[i]?`<button data-a="show:${i}" ${relicOpen(i)?'':'disabled'}>Show me</button>`:buy('relic:'+i,'relic'+i,'rl'+i)}</div>`).join('')}</div>${S.hell&&heaven()?'':'<div class="sec"><p>There are more of these on floors you have not reached.</p></div>'}`,
+ how:()=>{const go=(k,ok)=>ok?`<button data-a="tour:${k}">Show me</button>`:'',dn=t=>`<p class="dn"><i aria-hidden="true">↓</i> ${t}</p>`,hv=heaven(),hl=!!S.hell,dp=!!S.deep,done=(x,t)=>`<li class="${x?'did':''}">${t}${x?' <em>Done</em>':''}</li>`,had=S.runs>0;
+  return `<div class="sec"><h2>How it all works</h2></div><div class="loop ${dp?'shut':''}">
+ ${hv?`<div class="stop"><div><strong>Heaven</strong><p>Everyone who dies asks to be let in. You write the rules, so fewer and fewer are.</p></div>${go('heav',1)}</div>${dn('<b data-t="hw1"></b> are refused, and we offer them a second hearing')}`:'<div class="stop no"><div><strong>A locked door above you</strong><p>It opens at the third rank, Handler.</p></div></div>'}
+ <div class="stop"><div><strong>The society</strong><p>${hv?'The refused and the lonely':'The lonely'} work for us and believe what we say. That earns influence.</p></div>${go('start',1)}</div>
+ ${hl?`${dn('<b data-t="hw2"></b> souls a second, more with more influence')}<div class="stop"><div><strong>Hell</strong><p>Seven sins turn souls into torment. Torment pays the quotas, and it raises influence upstairs a little too.</p></div>${go('hell',1)}</div>`:'<div class="stop no"><div><strong>An elevator that only goes down</strong><p>You can call it once you have all seven ranks.</p></div></div>'}
+ ${dp?`${dn('Souls with nothing left to take')}<div class="stop"><div><strong>The wash</strong><p>Washes them clean and sends them back up to be born. They live, they die and they ask heaven to let them in.</p></div>${go('deep',1)}</div><p class="sm">Everyone born goes round again. <b data-t="hw3"></b> so far.</p>`:''}</div>
+ <div class="sec"><h2>What you are trying to do</h2><ol class="aims">${done(S.rank>2||had,'Take three ranks, and a floor opens above you.')}${done(S.rank>6||had,'Take all seven ranks. The last one has a button under the armrest.')}${hl||had?done(S.q>6||had,'Meet hell’s seven quotas.')+done(had,'Take over the company. You start a new society, and your shares buy perks that last for good.')+(had?done(false,`Do it again. Each takeover is worth more shares than the last. You have done ${S.runs}.`):''):''}</ol>
+ <h2>What everything is</h2><dl class="gloss">${[['Influence','Pays for everything upstairs. Press the number at the top to see what adds to it.'],['Exposure','How much the public knows. It raises your influence, but at 100% you are exposed and lose a share of it. Cover stories bring it down.'],hv&&['Hope','People only wait for a second hearing if somebody gets in now and then. Making a saint fills it, it fades, and it multiplies your influence.'],S.rank&&['Leverage',`Something we know about somebody powerful. You get it from jobs. Each piece adds ${Math.round(levEach()*100)}% influence until the next takeover. You hold ${S.lev}.`],['Relics','Bought once and kept for good. Each does one thing, and appears in the building.'],hl&&['Souls','They come down from the society. The more you hold, the more torment every division earns.'],hl&&['Torment','Pays for everything in hell, and for quotas.'],hl&&['Pacts','Two sins working together. Three pacts that join up the same three sins make a cartel.'],had&&['Shares','What a takeover pays you. They buy perks.'],['Honors','Earned by doing things. Each adds 3% to influence and torment for good.']].filter(Boolean).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`},
  aw:()=>`<div class="sec"><h2>Honors</h2><p>${sum(S.aw)} of ${AW.length} earned. Each one adds 3% to influence and torment for good, now ×${award().toFixed(2)}.</p></div><div class="grid">`+AW.map((a,i)=>[a,i]).filter(([,i])=>S.aw[i]||i<24&&(S.hell||S.runs||i<7)||i>23&&(heaven()||S.runs)||i===28||i===30).sort((x,y)=>S.aw[x[1]]-S.aw[y[1]]).map(([a,i])=>`<div class="card ${S.aw[i]?'on':''}" style="grid-template-columns:minmax(0,1fr) auto"><div><strong>${a[0]}</strong><p>${a[1]}</p></div><p>${S.aw[i]?'Earned':''}</p></div>`).join('')+'</div>',
- log:()=>`<div class="sec"><h2>The minutes</h2><ul id="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`,
- deep:()=>`<div class="sec"><p>Hell keeps nobody for ever. When there is nothing left to take, a soul drains down here, has its life washed out of it, and goes back up to be born. Then it dies, tries heaven, and starts again.</p>
+ deep:()=>`<div class="sec"><p><b data-t="born"></b> You have read ${S.depth} of 12 tickets.</p>
  <h2>How many to send</h2><div class="flex">${seg([['share:0','None'],['share:1','A quarter'],['share:2','Half'],['share:3','Most']],'share:'+S.share)}</div><p data-t="echo"></p>
  <h2>How hard to wash them</h2><div class="pick">${WASH.map((w,i)=>`<button data-a="wash:${i}" aria-pressed="${S.wash===i}">${w[0]}<small>${w[1]}</small></button>`).join('')}</div>
  <h2>The stain to leave in</h2><p>${S.wash===2?'Nothing survives a scald.':`They are born with a taste for it. ${SIN[S.stain]} works ×${stainMul(S.stain).toFixed(1)}.`}</p><div class="faces lab">${SIN.map((s,j)=>`<button data-a="stain:${j}" aria-pressed="${S.stain===j}">${face(j)}<small>${s}</small></button>`).join('')}</div><h2>Machines</h2><p>They stay here through every takeover, and so do the tickets you have read: +10% influence and torment for each.</p></div><div class="grid">`+OLD.map((o,i)=>`<div class="card ${S.old[i]?'on':''}" style="grid-template-columns:minmax(0,1fr) auto"><div><strong>${o[0]}</strong> <em class="n">${S.old[i]&&o[4]>1?S.old[i]:''}</em><p>${o[1]}</p></div>${S.old[i]>=o[4]?'<p>Running</p>':buy('old:'+i,'old'+i,'od'+i)}</div>`).join('')+'</div>'+(S.depth?`<div class="sec"><h2>Tickets you have read</h2><ul id="log">${FINDS.slice(0,S.depth).reverse().map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''),
- files:()=>`<div class="sec"><h2>Save</h2><p>The game saves in this browser every few seconds, and you earn at ${S.perk[12]?'full':'half'} speed for up to 8 hours while away. To move to another device, or keep a backup, copy your save code.</p><textarea id="code" aria-label="Save code" spellcheck="false" placeholder="Paste a save code here to load it"></textarea><div class="flex"><button class="go" data-a="copy">Copy my save code</button><button data-a="load">Load pasted code</button><button data-a="wipe">${ui.armed==='wipe'?'Press again to erase everything':'Erase everything'}</button></div><p role="status">${esc(ui.msg)}</p></div>`};
+ files:()=>`<div class="sec"><h2>Save</h2><p>The game saves in this browser every few seconds, and you earn at ${S.perk[12]?'full':'half'} speed for up to 8 hours while away. To move to another device, or keep a backup, copy your save code.</p><textarea id="code" aria-label="Save code" spellcheck="false" placeholder="Paste a save code here to load it"></textarea><div class="flex"><button class="go" data-a="copy">Copy my save code</button><button data-a="load">Load pasted code</button><button data-a="wipe">${ui.armed==='wipe'?'Press again to erase everything':'Erase everything'}</button></div><p role="status">${esc(ui.msg)}</p><h2>The minutes</h2><ul id="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`};
+const SA=[[75,'75%'],[50,'50%'],[25,'25%'],[0,'Empty'],[-1,'Never']];
+const machine=()=>{const m=MACH[S.mach],w=[2,4,5].includes(S.mach);return `<div id="machine" class="card two ${S.mach?'on':''}"><div><strong>${S.mach?'The prayer line':m[0]}</strong> <span class="pips" aria-label="${S.mach} of 5 parts">${'●'.repeat(S.mach)}${'○'.repeat(5-S.mach)}</span>${m?`<p class="pro">${S.mach?`Next, ${m[0].replace(/^[TA](?=he | )/,c=>c.toLowerCase()).replace(/^(Hold|Press)/,c=>c.toLowerCase())}: `:''}${S.mach?m[2].replace(/^./,c=>c.toLowerCase()):m[2]}</p><p class="joke">${m[1]}</p>`:'<p class="pro">Every part is running. Hope never falls below 50%.</p>'}</div>${m?buy('mach','mach','mach'):''}${S.mach?`<div class="wide"><p>Make a saint when hope falls to:</p><div class="flex sa">${seg(SA.filter(x=>S.mach<5||x[0]>49||x[0]<0).map(([n,t])=>['sa:'+n,t]),'sa:'+S.sa)}</div><p data-t="mshare"></p></div>`:''}</div>`};
 const fresh0=()=>!!S.anew;
 const venHead=()=>{const n=slots(),u=running();return `<p>${n?`${u.length} of ${n} running. Both sins need level 10.${u.length>=n?' Picking another replaces the oldest.':''}`:'You can run the first one when Sloth opens.'}</p>${u.length?`<div class="flex">${u.map(j=>`<button data-a="ven:${j}" aria-pressed="true" aria-label="End ${VEN[j][2]}">${VEN[j][2]} ×</button>`).join('')}</div>`:''}`};
 const venB=j=>{const [a,b,n,d]=VEN[j],on=S.ven[j];return `<button data-a="ven:${j}" aria-pressed="${!!on}" ${!on&&(!slots()||!venOk(j))?'disabled':''}>${n} <em>${SIN[a]} + ${SIN[b]}</em><small>${d}</small></button>`};
 const values=()=>{const o=divOut(),t={},d={},w={},r=infRate(),fl=flow(o),er=echoRate();
  const price=(k,c,cash,rate,q)=>{t[k]=(q?`+${q}: `:'')+fp(c);const s=cash<c&&rate>0?time((c-cash)/rate):'';t[k+'w']=s?'in '+s:''};
- t.exp=`Exposure ${Math.floor(S.exp)}%, influence ×${(S.slump>0?.25:fame()).toFixed(2)}`;w.exp=S.exp;t.fame=S.slump>0?`Lying low for ${time(S.slump)}. Influence is down 75%.`:`${ch(1)&&!ch(2)?'Being unknown pays':'Fame pays'}: influence ×${fame().toFixed(2)} right now. At 100% ${prom(3)?'your own newspaper runs the story, and influence doubles for 20 seconds':`you are exposed and lose ${ch(2)?60:30}%`}.`;
+ t.exp=`Exposure ${Math.floor(S.exp)}%`;t.expx=`×${(S.slump>0?fame()*.25:fame()).toFixed(2)}`;t.hw1=`${chance1(refused())}`;t.hw2=f(soulRate());t.hw3=f(S.born)+' born';t.rs=S.rank?'Rank '+S.rank:'No rank';t.rv=heaven()?admit()>=.01?`${(admit()*100).toFixed(0)}% get in`:`1 in ${f(Math.round(1/admit())).replace(/\.\d+/,'')}`:'';t.rh=S.hell?`${degrees().toLocaleString('en')}°`:'';t.rd=`${f(er)}/s`;w.exp=S.exp;t.fame=S.slump>0?`Lying low for ${time(S.slump)}. Influence is down 75%.`:`${ch(1)&&!ch(2)?'Being unknown pays':'Fame pays'}: influence ×${fame().toFixed(2)} right now. At 100% ${prom(3)?'your own newspaper runs the story, and influence doubles for 20 seconds':`you are exposed and lose ${ch(2)?60:30}%`}.`;
  t.ch=[S.ch,S.ch2].filter(x=>x>=0).map(x=>[`Crowd ${Math.floor(S.mo)}%, influence ×${(1+.025*S.mo).toFixed(2)}. Keep whispering.`,'The lower your exposure, the more you earn.','Fame pays, so let exposure run high.',`Cheap hires lift everyone above them: the top tier gets ×${(1+.006*sum(S.ops.slice(0,S.rank>6?6:S.rank))).toFixed(2)}.`,`Hands off: influence ×${(1+3*Math.min(1,S.nt/120)).toFixed(2)}.`,`Ranks are worth ×${(1.45**S.rank).toFixed(1)} so far.`][x]).join(' ');
- t.cover=f(cover());d.cover=S.inf<cover()||S.exp<1;t.fix=`Hire fixer ${S.fix+1}: exposure 12% slower, ${f(fixCost())}`;d.fix=S.inf<fixCost();t.cn=S.cn?`It has run ${S.cn} ${S.cn===1?'time':'times'}, last ${time(S.t-S.ca)} ago.`:'It has not run yet.';
+ t.cover=S.rank?`Cover story ${f(cover())}`:'At 100% you are exposed';d.cover=!S.rank||S.inf<cover()||S.exp<1;t.fix=`Hire fixer ${S.fix+1}: exposure 12% slower, ${f(fixCost())}`;d.fix=S.inf<fixCost();t.cn=S.cn?`It has run ${S.cn} ${S.cn===1?'time':'times'}, last ${time(S.t-S.ca)} ago.`:'It has not run yet.';
  const all=opsOut();OPS.forEach((p,i)=>{const k=count(opBase(i),S.ops[i],S.inf),c=cost(opBase(i),S.ops[i],k),m=mk();t['on'+i]=S.ops[i]||'';t['oi'+i]=S.ops[i]?`${f(all[i])}/s, ×2 at ${(Math.floor(S.ops[i]/m)+1)*m}`:`${p[3]}/s each`;w['om'+i]=S.ops[i]%m/m*100;price('oc'+i,c,S.inf,r,k);d['op'+i]=S.inf<c});
  SCH.forEach((_,i)=>{price('sc'+i,schCost(i),S.inf,r);d['sch'+i]=S.inf<schCost(i)});
  RELIC.forEach((x,i)=>{const m=relicCash(i),tor=m==='tor';price('rl'+i,x[3],S[m],tor?fl:r);t['rl'+i]+=tor?' torment':'';d['relic'+i]=S[m]<x[3]});
  if(S.job>=0){t.jobt=mmss(Math.max(0,S.jobT))+' left';w.job=100-S.jobT/JOBS[S.job][1]*100}
- if(heaven()){price('rule',ruleCost(),S.inf,r);d.rule=S.inf<ruleCost();t.adm=`Heaven lets in ${chance(admit())}. Influence ×${(gateMul()*hopeMul()).toFixed(1)}`;w.hope=S.hope;t.hope=S.hope>0?`Hope ×${hopeMul().toFixed(2)}`:'Nobody has got in lately. Hope ×1';t.sc=f(saintCost());d.saint=S.inf<saintCost()||S.hope>95}
+ if(heaven()){price('rule',ruleCost(),S.inf,r);d.rule=S.inf<ruleCost();t.adm=`Heaven lets in ${chance(admit())}.`;{const g=gateMul();let g2=0;if(rules()<35){const i=S.gate.findIndex(x=>x<5);S.gate[i]++;g2=[chance(admit()),gateMul()];S.gate[i]--}t.adm2=`The rest work for you: influence ×${g.toFixed(1)}.`+(g2?` One more rule makes it ${g2[0]} and ×${g2[1].toFixed(1)}.`:' Every rule is written.')}w.hope=S.hope;t.hope=`Hope ${Math.floor(S.hope)}%`;t.hopex=`×${hopeMul().toFixed(2)}`;t.sc=`Make a saint ${f(saintCost())}`;if(S.mach<5){price('mach',machCost(),S.inf,r);d.mach=S.inf<machCost()}{const sh=machShare();t.mshare=S.sa<0?'The machine is switched off.':`This costs about ${Math.max(1,Math.round(sh*100))}% of what you earn.`}d.saint=S.inf<saintCost()||S.hope>95}
  if(S.hell){w.rage=S.rage;w.still=rest()*100;t.vs=f(payout())+' ×'+potMul().toFixed(1);d.vault=S.pot<=0;{const n=newShares(),m=1+.35*Math.min(S.runs,12),at=QUOTA[6]*qx(S.runs)*10**(((n+1)/m-6)/2.5);t.tshares=n+' shares';t.wait=`No rush: the next share comes at ${f(at)} lifetime torment${fl>0&&time(Math.max(0,at-S.lt)/fl)?', in about '+time(Math.max(0,at-S.lt)/fl):''}.`}
   DIV.forEach((p,i)=>{const k=count(p[2],S.div[i],S.tor),c=cost(p[2],S.div[i],k),n=(Math.floor(S.div[i]/25)+1)*25;t['dn'+i]=S.div[i]||'';w['dm'+i]=i===4||i===5?0:S.div[i]%25*4;
    t['di'+i]=!S.div[i]?DIV[i][0]+'. Not open yet':S.train[i]>0?`Retraining, ${time(S.train[i])}`:i===5?`${SIN[S.pair]}${sp(5,0)&&S.pair2!==S.pair?' and '+SIN[S.pair2]:''} ×${(1+o.L[S.pair]).toFixed(2)}`:i===4?`${f(o[4])}/s, copying ${SIN[o.best[0]]} at ${Math.round((o.copy||0)*100)}%`:`${f(o[i])}/s, ×2 at ${n}`;price('dc'+i,c,S.tor,fl,k);d['div'+i]=S.tor<c})}
  OLD.forEach((_,i)=>{price('od'+i,oldCost(i),S.echo,er);d['old'+i]=S.echo<oldCost(i)});t.echo=!S.hell?'Nobody comes down until this society opens hell.':S.share?`${f(er)} a second come out clean. Hell keeps ${100-S.share*25}% of new arrivals.`:'Hell is keeping everyone. Nobody is being born.';t.r4=f(S.echo);t.r4s=`clean souls +${f(er)}/s`;
- t.born=`${f(S.born)} sent back up so far. Influence ×${bornMul().toFixed(2)}`;w.born=S.depth/12*100;
+ t.born=`${f(S.born)} souls sent back up to be born: influence ×${bornMul().toFixed(2)}.`;
  t.sh=S.shares+(S.shares===1?' share':' shares');PERK.forEach((_,i)=>d['perk'+i]=S.shares<perkCost(i));
  t.r1=f(S.inf);t.r1s='influence +'+f(r)+'/s';t.r2=f(S.tor);t.r2s=`torment +${f(fl)}/s`;t.r3=f(S.souls);t.r3s=`souls +${f(soulRate())}/s`;t.mul='×'+soulMul().toFixed(2);
  return {t,d,w,o,r}};
 const put=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+/* what to do now: the first of these that applies. Each is [words, where to go, what to point at] */
+const near=()=>{const R=S.rank,first=!S.runs,nS=SCH.some((_,i)=>schOpen(i));
+ if(first&&!S.hell){
+  if(!R&&!S.ops[0])return S.inf<15?['whisper until you have 15 influence.','soc','#big']:['hire a Pamphleteer. They earn while you wait.','pg0:ops','[data-a="op:0"]'];
+  if(!R)return S.inf<rankCost()?[S.ops[0]<8?'hire more Pamphleteers to earn faster.':'save up 100 influence for your first rank.','pg0:ops',S.ops[0]<8?'[data-a="op:0"]':'#goal']:['take your first rank.','soc','#goal'];
+  if(!S.ops[1])return['hire a mole. Each rank brings somebody better.','pg0:ops','[data-a="op:1"]'];
+  if(!S.jobs&&S.job<0)return['send somebody out on a job.','pg0:job','[data-a^="job:"]'];
+  if(!sum(S.sch)&&nS)return['run a scheme. It triples one operative.','pg0:sch','[data-a^="sch:"]'];
+  if(!autoOn()&&S.exp>65)return[`exposure is ${Math.floor(S.exp)}%. Run a cover story.`,'soc','[data-a=cover]']}
+ if(first&&heaven()&&!S.hell){if(!rules())return['write heaven’s first rule.','heav','#goal'];if(!S.saints)return['make a saint, to fill hope.','heav','[data-a=saint]']}
+ if(heaven()&&!S.mach&&S.inf>=machCost())return['buy heaven’s answering machine.','heav','#machine'];
+ if(first&&S.hell){if(!S.div[0])return['open Wrath, the first division.','pg:all','[data-a="div:0"]'];
+  if(S.q>1&&slots()&&!running().length&&VEN.some((_,j)=>venOk(j)))return['run a pact between two sins.','pg:ven','.ven button:not([disabled])'];
+  if(S.div[0]>=specLv()&&!sum(S.spec))return['Wrath can choose a specialism.','sin:0','.pick']}
+ return null};
+const far=()=>S.tab==='deep'?'read the tickets to find out who this is for.':S.hell?S.q<7?`meet ${7-S.q} more ${S.q>5?'quota':'quotas'} and you can take the company.`:'take over the company when you are ready.':S.rank<3?`${3-S.rank} more ${S.rank>1?'rank':'ranks'} and the floor above opens.`:S.rank<7?`${7-S.rank} more ${S.rank>5?'rank':'ranks'} to the last chair, by the elevator.`:'press the button under the armrest.';
+/* the coach dims everything except the thing it is talking about */
+const val=x=>typeof x==='function'?x():x;
+const target1=s=>{for(const e of document.querySelectorAll(s)){const r=e.getBoundingClientRect();if(r.width&&r.height)return e}return null};
+/* while the camera is still travelling it frames the whole view, then closes in */
+const point=()=>{if(!$('coach').open||!ui.tour)return;const st=ui.tour[ui.step];let e=target1(st[1])||$('view');if(cam!==camTo()&&e.closest('#scene'))e=$('view');const W=innerWidth,H=innerHeight;let {left:l,top:t,right:r,bottom:b}=e.getBoundingClientRect();
+ const box=e.closest('#scene')?$('view').getBoundingClientRect():e.closest('#main')?$('main').getBoundingClientRect():null;if(box&&(e.id!=='main')){l=Math.max(l,box.left);t=Math.max(t,box.top);r=Math.min(r,box.right);b=Math.min(b,box.bottom)}
+ const lit=e.classList.contains('rel');$('scene').classList.toggle('only',lit);if(lit&&!e.classList.contains('lit')){document.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));e.classList.add('lit')}
+ const g=4;l=Math.max(3,l-g);t=Math.max(3,t-g);r=Math.min(W-3,r+g);b=Math.min(H-3,b+g);const h=$('hole').style,s=$('say'),w=s.offsetWidth,k=s.offsetHeight;h.left=l+'px';h.top=t+'px';h.width=Math.max(8,r-l)+'px';h.height=Math.max(8,b-t)+'px';
+ s.style.left=Math.max(10,Math.min(W-w-10,(l+r-w)/2))+'px';s.style.top=(b+14+k<H?b+14:t-14-k>0?t-14-k:H-k-12)+'px'};
+const showStep=()=>{const st=ui.tour[ui.step],n=ui.tour.length;if(st[0]&&S.tab!==st[0])S.tab=st[0];if(st[0]==='heav'||st[0]==='deep')$('main').scrollTop=0;if(st[0]==='hell'){ui.sin=-1;ui.hell='all'}if(st[0]==='soc')ui.soc='ops';
+ html('say',`<h2>${val(st[2])}</h2><p>${val(st[3])}</p><div class="flex"><button class="go" data-a="next">${ui.step<n-1?'Next':'Got it'}</button>${ui.step<n-1?`<button data-a="skip">Skip</button>`:''}${n>1?`<span>${ui.step+1} of ${n}</span>`:''}</div>`);draw();if(!$('coach').open)$('coach').showModal();point();$('say').querySelector('button').focus({preventScroll:true})};
+const coach=steps=>{ui.tour=steps;ui.step=0;$('toast').hidden=true;showStep()};
+const play=k=>{S.tour[TOUR[k][0]]=1;coach(TOUR[k][1])};
+/* tours that are due: a floor the first time you stand on it, a division the first time it opens */
+const due=()=>{const s=S.tour,b=S.tab;if(!s[0])return !S.runs&&!S.rank?'start':(s[0]=1,'');if(b==='heav'&&!s[1])return'heav';if(b==='hell'&&!s[2])return'hell';if(b==='deep'&&!s[3])return'deep';if(b==='board'&&ui.board==='perks'&&S.runs&&!s[4])return'perks';
+ if(b==='soc'&&S.rank&&!s[11]&&S.exp>=12)return'exp';if(b==='soc'&&S.lev&&!s[12])return'lev';if(b==='hell'&&ui.hell==='all'&&ui.sin<0)for(let i=1;i<7;i++)if(opened(i)&&!s[4+i])return i;return''};
+const guide=()=>{if(document.hidden||$('coach').open||$('memo').open)return;const k=due();if(!k)return;if(typeof k==='number'){S.tour[4+k]=1;const e=`[data-a="div:${k}"]`;target1(e)?.closest('.card').scrollIntoView({block:'nearest'});coach([['hell',`.card:has(${e})`,`${SIN[k]} is open`,`${DIV[k][1]} ${DTIP[k]}`]])}else play(k)};
 let toastT=0,seen=null;
 const HOMES=['soc','heav','hell','deep','board'];
 const draw=()=>{
  const ok0={soc:true,heav:heaven(),hell:!!S.hell,deep:!!S.deep,board:true};if(!ok0[S.tab])S.tab='soc';
- const R=[['heav','Heaven'],['soc','Society'],['hell','Hell'],...(S.deep?[['deep','Wash']]:[])];
- html('rail',R.map(([k,n])=>ok0[k]?`<button data-a="tab:${k}" aria-pressed="${S.tab===k}">${n}</button>`:`<button disabled aria-label="A floor you cannot reach yet"><svg viewBox="0 0 14 11" style="display:block"><path d="${k==='heav'?'M7 1L13 10H1Z':'M7 10L1 1H13Z'}"/></svg></button>`).join(''));
+ const R=[['heav','Heaven','rv'],['soc','Society','rs'],['hell','Hell','rh'],...(S.deep?[['deep','Wash','rd']]:[])];
+ $('rail').className=S.deep?'four':'';html('rail',R.map(([k,n,l])=>ok0[k]?`<button data-a="tab:${k}" aria-pressed="${S.tab===k}">${n}<small data-t="${l}"></small></button>`:`<button disabled aria-label="A floor you cannot reach yet"><svg viewBox="0 0 14 11"><path d="${k==='heav'?'M7 1L13 10H1Z':'M7 10L1 1H13Z'}"/></svg><small>${k==='heav'?'Rank 3':S.rank>6?'?':'Rank 7'}</small></button>`).join(''));
  if(ui.sin>=0&&!opened(ui.sin)){ui.sin=-1;ui.hell='all'}if(ui.hell==='take'&&S.q<7)ui.hell='all';
- const BP=[...(S.runs?[['perks','Perks']]:[]),['relics','Relics'],['aw','Honors'],['log','Log'],['files','Save']];if(!BP.some(x=>x[0]===ui.board))ui.board=BP[0][0];
+ const BP=[['how','Guide'],...(S.runs?[['perks','Perks']]:[]),['relics','Relics'],['aw','Honors'],['files','Save']];if(!BP.some(x=>x[0]===ui.board))ui.board=S.runs?'perks':'how';
  const h=S.tab==='hell',hv=S.tab==='heav',low=S.tab==='deep',bd=S.tab==='board',anew=bd&&fresh0(),v=values(),nS=SCH.map((_,i)=>i).filter(schOpen).length,B=document.body.classList;
  B.toggle('hell',h);B.toggle('heav',hv);B.toggle('deep',low);warm();$('temp').hidden=!h;if(h)put($('temp'),`${degrees().toLocaleString('en')}°  ${HOT[Math.min(6,torL()/4|0)]}`);
  const canR=RELIC.findIndex((x,i)=>!S.relic[i]&&relicOpen(i)&&S[relicCash(i)]>=x[3]),canP=S.shares>0&&PERK.some((p,i)=>(p[3]||!S.perk[i])&&S.shares>=perkCost(i));
  $('book').setAttribute('aria-pressed',bd);$('book').classList.toggle('due',!bd&&(canR>=0||canP));
- html('res',(low?`<div><b data-t="r4"></b><span data-t="r4s"></span></div>`:`<div><b data-t="r1"></b><span data-t="r1s"></span></div>`)+(S.hell?`<div><b data-t="r2"></b><span data-t="r2s"></span></div>${innerWidth>560?'<div><b data-t="r3"></b><span data-t="r3s"></span></div>':''}`:''));
- html('strip',low?`<div><p data-t="born"></p><div class="m"><i data-w="born"></i></div></div><p>${S.depth} of 12 tickets</p>`:hv?`<div><p data-t="adm"></p><p data-t="hope"></p><div class="m"><i data-w="hope"></i></div></div><button data-a="saint" data-d="saint">Make a saint <small data-t="sc"></small></button>`:`<div><p data-t="exp"></p><div class="m"><i data-w="exp"></i></div></div>${S.rank?`<button data-a="cover" data-d="cover">Cover story <span data-t="cover"></span></button>`:'<p>Fame pays, up to a point</p>'}`);
- html('sub',h?seg([['pg:all','Divisions'],['sin:'+Math.max(0,ui.last),'Offices'],['pg:ven','Pacts']],ui.sin>=0?'sin:'+ui.last:'pg:'+ui.hell):S.tab==='soc'?seg([['pg:ops','Hire'],['pg:sch','Schemes'+(nS?`<sup>${nS}</sup>`:'')],['pg:job','Jobs'],['pg:cov','Cover']],'pg:'+ui.soc):bd?seg(BP.map(([k,n])=>['bd:'+k,n]),'bd:'+ui.board):'');
+ html('res',(low?`<div><b data-t="r4"></b><span data-t="r4s"></span></div>`:`<button data-a="sum:0" aria-label="What adds to your influence"><b data-t="r1"></b><span data-t="r1s"></span></button>`)+(S.hell?`<button data-a="sum:1" aria-label="What adds to your torment"><b data-t="r2"></b><span data-t="r2s"></span></button>${innerWidth>560?'<div><b data-t="r3"></b><span data-t="r3s"></span></div>':''}`:''));
+ /* both gauges stay on every floor, and pressing one deals with it */
+ const gauge=(a,k,l,x,c,tick)=>`<button class="ga ${k}" data-a="${a}" data-d="${a}"><span data-t="${l}"></span><b data-t="${x}"></b><span class="m"><i data-w="${k}"></i>${tick>0?`<u style="left:${tick}%"></u>`:''}</span><small data-t="${c}"></small></button>`;
+ html('strip',gauge('cover','exp','exp','expx','cover',autoOn()?S.at:0)+(heaven()?gauge('saint','hope','hope','hopex','sc',S.mach?S.sa:0):''));
+ $('strip').className=heaven()?'both':'';
+ html('sub',h?seg([['pg:all','Divisions'],['sin:'+Math.max(0,ui.last),'Offices'],['pg:ven','Pacts']],ui.sin>=0?'sin:'+ui.last:'pg:'+ui.hell):S.tab==='soc'?seg([['pg:ops','Hire'],['pg:sch','Schemes'+(nS?`<sup>${nS}</sup>`:'')],['pg:job','Jobs'+(S.rank&&S.job<0?'<sup>●</sup>':'')],['pg:cov','Cover']],'pg:'+ui.soc):bd?seg(BP.map(([k,n])=>['bd:'+k,n]),'bd:'+ui.board):'');
  const page=S.tab==='soc'?ui.soc:h?(ui.sin>=0?'one':ui.hell):bd?ui.board:S.tab;
  html('mode',['ops','all','one'].includes(page)?`<button data-a="mode" aria-label="Buy amount">Buy ${S.buy===0?'max':'×'+S.buy}</button>`:'');
  $('subrow').hidden=low||hv;
  if(page+ui.sin!==ui.was){ui.was=page+ui.sin;$('main').scrollTop=0}
  html('list',P[page]());
- const pickCh=S.rank>=2&&(S.ch<0||S.perk[24]&&S.ch2<0),od=oathDue(),ban=anew?null:crackOpen()?['deep','Something is draining out of hell <b>Look down</b>']:pickCh?['chart',(S.ch<0?'Choose a charter':'Choose a second charter')+' <b>Choose</b>']:od>=0?['swear','You owe the society an oath <b>Swear</b>']:S.app>=0&&(hv||S.ev<0)&&heaven()?['gate',`${esc(APPL[S.app][0])} is at the gate <b>Judge</b>`]:S.ev>=0?['memo',(EV[S.ev][0]?'Trouble in hell':'Something has come up')+' <b>Deal with it</b>']:canR>=0&&page!=='relics'?['bd:relics',`Relic for sale: ${RELIC[canR][0].toLowerCase()} <b>Look</b>`]:S.rank&&S.job<0&&page!=='job'?['pg0:job','Nobody is out on a job <b>Send someone</b>']:null;
- $('evb').hidden=!ban;if(ban){$('evb').dataset.a=ban[0];html('evb',ban[1])}if(S.ev<0&&$('memo').open&&ui.dlg==='memo'||S.app<0&&$('memo').open&&ui.dlg==='gate')$('memo').close();
+ const pickCh=S.rank>=2&&(S.ch<0||S.perk[24]&&S.ch2<0),od=oathDue(),aim=anew||bd?null:near(),ban=anew?null:crackOpen()?['deep','Something is draining out of hell <b>Look down</b>']:pickCh?['chart',(S.ch<0?'Choose a charter':'Choose a second charter')+' <b>Choose</b>']:od>=0?['swear','You owe the society an oath <b>Swear</b>']:S.app>=0&&(hv||S.ev<0)&&heaven()?['gate',`${esc(APPL[S.app][0])} is at the gate <b>Judge</b>`]:S.ev>=0?['memo',(EV[S.ev][0]?'Trouble in hell':'Something has come up')+' <b>Deal with it</b>']:aim?['aim',`<em>Now:</em> ${aim[0]}`]:canR>=0&&page!=='relics'?['bd:relics',`Relic for sale: ${RELIC[canR][0].toLowerCase()} <b>Look</b>`]:S.rank&&S.job<0&&page!=='job'?['pg0:job','Nobody is out on a job <b>Send someone</b>']:bd?null:['aim','<em>Next:</em> '+far()];
+ $('evb').hidden=!ban;if(ban){$('evb').dataset.a=ban[0];$('evb').classList.toggle('aim',ban[0]==='aim');html('evb',ban[1])}if(S.ev<0&&$('memo').open&&ui.dlg==='memo'||S.app<0&&$('memo').open&&ui.dlg==='gate')$('memo').close();
  const G=$('goal'),K=$('big');K.dataset.a=low?'turn':h?'slam':hv?'refuse':'rumor';K.disabled=h&&!S.div[0];
  html('big',(low?'Turn the drum':h?'Slam the desk':hv?'Refuse someone':'Whisper a rumor')+'<small data-t="big"></small>');
- v.t.big=low?`+${f(Math.max(1,echoRate()*.5))} clean souls`:h?(S.div[0]?`+${f(Math.max(1,v.o[0]*.25+(v.o.A.includes(5)?v.o[6]*.25:0)))}, rage ${Math.floor(S.rage)}%`:'Open Wrath first'):hv?`+${f(rumor()*2.5)} influence, hope −3`:`+${f(rumor())} influence`;
- let ga,gn,gs,p,ok;if(anew){ga='tab:soc';gn='Start the new society';gs=NAMES[S.runs%NAMES.length];ok=true;p=1}
+ v.t.big=low?`+${f(Math.max(1,echoRate()*.5))} clean souls`:h?(S.div[0]?`+${f(slamPay(v.o))} torment, rage ${Math.floor(S.rage)}%`:'Open Wrath first'):hv?`+${f(rumor()*2.5)} influence, hope −3`:`+${f(rumor())} influence`;
+ let ga,gn,gs,p,ok,gk='';if(anew){ga='tab:soc';gn='Start the new society';gs=NAMES[S.runs%NAMES.length];ok=true;p=1}
  else if(low){const c=digCost();ga='dig';ok=S.depth<12&&S.echo>=c;gn=S.depth<12?`Read ticket ${S.depth+1}`:'Every ticket is read';gs=S.depth>11?'You know who you are':ok?`For ${f(c)} clean souls`:`${f(S.echo)} of ${f(c)}`;p=S.depth>11?1:S.echo/c}
- else if(hv){const c=ruleCost(),i=S.gate.indexOf(Math.min(...S.gate));ga='rule:'+i;ok=rules()<35&&S.inf>=c;gn=rules()<35?'New rule: '+GATE[i][0].toLowerCase():'Heaven is closed';gs=rules()>34?'Everyone comes to us':ok?`For ${fp(c)} influence`:`${f(S.inf)} of ${fp(c)}`;p=rules()>34?1:S.inf/c}
- else if(h){if(S.q<7){const c=quota();ga='quota';gn=S.q<6?`Quota: opens ${SIN[S.q+1]}`:'The final quota';ok=S.tor>=c;gs=ok?`Deliver ${fp(c)}`:`${f(S.tor)} of ${fp(c)}${flow(v.o)?', '+time((c-S.tor)/flow(v.o)):''}`;p=S.tor/c}else if(ui.sin<0&&ui.hell==='take'){ok=ui.pick>=0;ga=ok?'deal':'spon';gn=ok?'Take over with '+SIN[ui.pick]:'Choose a sponsor';gs=`Worth ${newShares()} shares`;p=1}
+ else if(hv){const c=ruleCost(),i=S.gate.indexOf(Math.min(...S.gate));ga='rule:'+i;ok=rules()<35&&S.inf>=c;gk=rules()<35?'New rule':'';gn=rules()<35?GATE[i][0]:'Heaven is closed';gs=rules()>34?'Everyone comes to us':ok?`For ${fp(c)} influence`:`${f(S.inf)} of ${fp(c)}`;p=rules()>34?1:S.inf/c}
+ else if(h){if(S.q<7){const c=quota();ga='quota';gk=`Quota ${S.q+1} of 7`;gn=S.q<6?`Opens ${SIN[S.q+1]}`:'The last one';ok=S.tor>=c;gs=ok?`Deliver ${fp(c)}`:`${f(S.tor)} of ${fp(c)}${flow(v.o)?', '+time((c-S.tor)/flow(v.o)):''}`;p=S.tor/c}else if(ui.sin<0&&ui.hell==='take'){ok=ui.pick>=0;ga=ok?'deal':'spon';gn=ok?'Take over with '+SIN[ui.pick]:'Choose a sponsor';gs=`Worth ${newShares()} shares`;p=1}
   else{ga='pg:take';gn='Hostile takeover';gs=`Worth ${newShares()} shares`;ok=true;p=1}}
- else if(S.rank<7){const c=rankCost();ga='rank';gn=RANKS[S.rank][1];ok=S.inf>=c;gs=ok?`Accept for ${fp(c)}`:`${f(S.inf)} of ${fp(c)}${v.r&&time((c-S.inf)/v.r)?', '+time((c-S.inf)/v.r):''}`;p=S.inf/c}
+ else if(S.rank<7){const c=rankCost();ga='rank';gk=`Rank ${S.rank+1} of 7`;gn=RANKS[S.rank][1];ok=S.inf>=c;gs=ok?`Accept for ${fp(c)}`:`${f(S.inf)} of ${fp(c)}${v.r&&time((c-S.inf)/v.r)?', '+time((c-S.inf)/v.r):''}`;p=S.inf/c}
  else if(!S.hell){ga='down';gn='Press the button';gs='The one under the armrest';ok=true;p=1}
  else{ga='tab:hell';gn='Go down to hell';gs=`${f(soulRate())} souls/s on their way`;ok=false;p=1}
- G.dataset.a=ga;G.disabled=!ok&&ga!=='tab:hell'&&ga!=='spon';G.className=ok?'ready':'';html('goal',`<i data-w="goal"></i><span>${gn}<small data-t="goal"></small></span>`);v.t.goal=gs;v.w.goal=p*100;
+ G.dataset.a=ga;G.disabled=!ok&&ga!=='tab:hell'&&ga!=='spon';G.className=ok?'ready':'';html('goal',`<i data-w="goal"></i><span>${gk?`<em>${gk}</em>`:''}${gn}<small data-t="goal"></small></span>`);v.t.goal=gs;v.w.goal=p*100;
  document.querySelectorAll('[data-t]').forEach(e=>put(e,String(v.t[e.dataset.t]??'')));
  document.querySelectorAll('[data-d]').forEach(e=>{const x=!!v.d[e.dataset.d];if(e.disabled!==x)e.disabled=x});
  document.querySelectorAll('[data-w]').forEach(e=>e.style.width=Math.max(0,Math.min(100,v.w[e.dataset.w]||0))+'%');
@@ -836,10 +952,12 @@ const adopt=o=>{const s=fresh();if(!o||typeof o!=='object'||o.v!==1)return null;
  for(const k in s){const a=s[k],b=o[k];if(k==='log')s.log=Array.isArray(b)?b.filter(x=>typeof x==='string').slice(0,40).map(x=>x.slice(0,300)):[];
   else if(Array.isArray(a)){if(Array.isArray(b))s[k]=a.map((x,i)=>Number.isFinite(b[i])&&b[i]>=(k==='offer'?-1:0)?b[i]:x)}
   else if(typeof a==='number'&&Number.isFinite(b))s[k]=b;else if(k==='tab')s.tab=HOMES.includes(b)?b:'soc'}
- const cl=(k,a,b)=>s[k]=Math.min(b,Math.max(a,Math.floor(s[k])));for(const [k,a,b] of [['rank',0,7],['q',0,7],['ev',-1,EV.length-1],['patron',-1,6],['patron2',-1,6],['ch',-1,5],['ch2',-1,5],['share',0,3],['depth',0,12],['deep',0,1],['app',-1,APPL.length-1],['job',-1,JOBS.length-1],['stain',0,6],['wash',0,2],['lev',0,1e6]])cl(k,a,b);
+ const cl=(k,a,b)=>s[k]=Math.min(b,Math.max(a,Math.floor(s[k])));for(const [k,a,b] of [['rank',0,7],['q',0,7],['ev',-1,EV.length-1],['patron',-1,6],['patron2',-1,6],['ch',-1,5],['ch2',-1,5],['share',0,3],['depth',0,12],['deep',0,1],['app',-1,APPL.length-1],['job',-1,JOBS.length-1],['stain',0,6],['wash',0,2],['lev',0,1e6],['mach',0,5]])cl(k,a,b);
  s.gate=s.gate.map(x=>Math.min(5,Math.floor(x)));s.oath=s.oath.map(x=>Math.min(2,Math.floor(x)));s.relic=s.relic.map(x=>x?1:0);s.offer=s.offer.map(x=>Math.min(JOBS.length-1,Math.floor(x)));s.hope=Math.min(100,Math.max(0,s.hope));
  s.old=s.old.map((x,i)=>Math.min(OLD[i][4],Math.floor(x)));for(const k of ['pair','pair2']){cl(k,0,6);if(s[k]===5)s[k]=0}
- s.runs=Math.max(0,Math.floor(s.runs));if(![0,1,10].includes(s.buy))s.buy=1;if(![0,45,70,90].includes(s.at))s.at=45;return s};
+ s.runs=Math.max(0,Math.floor(s.runs));if(![0,1,10].includes(s.buy))s.buy=1;if(![0,45,70,90].includes(s.at))s.at=45;if(![75,50,25,0,-1].includes(s.sa))s.sa=25;if(s.perk[25]&&s.rank>2)s.mach=Math.max(2,s.mach);
+ /* a save from before the tours: explain each floor on the next visit, but not divisions this player has already run */
+ if(!o.tour){s.tour[0]=s.rank||s.runs?1:0;for(let i=1;i<7;i++)if(s.div[i]||s.runs)s.tour[4+i]=1;if(s.runs)s.tour[4]=s.tour[11]=1}return s};
 /* two open copies share one save: a copy that was in the background picks up the newer one instead of overwriting it */
 let mine=0;
 const stored=()=>{try{return adopt(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
@@ -855,8 +973,17 @@ const dlg=(k,s)=>{ui.dlg=k;html('memoin',s);if(!$('memo').open)$('memo').showMod
 /* a promotion is the biggest single jump in a society, so it is shown as one */
 const watch=(kind,i,fn)=>{const P1=kind==='op'?PROMO:HPROMO,is=kind==='op'?prom:hprom,rate=()=>kind==='op'?infRate()+(prom(1)?rumor()*S.ops[1]/5:0):(o=>flow(o)+potIn(o))(divOut()),was=is(i),a=rate();fn();
  if(!was&&is(i)){const b=rate(),n=P1[i][1];note(`${kind==='op'?OPS[i][0]:SIN[i]} promoted: ${n}.`);seen=S.log[0];dlg('prom',`<h2>${n}</h2><p>${kind==='op'?`Your ${pAt()} ${OPS[i][0].toLowerCase()}${i===1?'s':''}`.replace('company','companies').replace(/(er|newspaper)$/,'$1s').replace('mole in the post offices','moles in the post office'):SIN[i]} ${kind==='op'?'have':'has'} been promoted: ${P1[i][2]}.</p><div class="vs"><span>${f(a)}/s</span><span>to</span><b>${f(b)}/s</b></div><button class="go" data-a="later">Good</button>`)}};
+const glow=e=>{if(!e)return;e.classList.remove('glow');void e.offsetWidth;e.classList.add('glow');setTimeout(()=>e.classList.remove('glow'),2400)};
 const fly=t=>{if(still0.matches)return;const e=document.createElement('span'),v=$('view');e.className='fly';e.textContent=t;e.style.left=28+Math.random()*40+'%';e.style.top=45+Math.random()*25+'%';v.append(e);setTimeout(()=>e.remove(),1100)};
 const go={
+ sum(k){const inf=k==='0',o=divOut(),x=n=>'×'+(n<100?n.toFixed(2):f(n)),L=(inf?infParts():torParts()).filter(p=>Math.abs(p[1]-1)>.004),row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
+  dlg('sum',`<h2>${inf?'Influence':'Torment'}</h2><p class="sm">${inf?'How much of the city believes us. It pays for operatives, ranks, relics and heaven’s rules.':'What hell earns from the souls it holds. It pays for divisions and quotas.'}</p><dl class="sum">${inf?row('Your operatives',f(infBase())+'/s')+L.map(p=>row(p[0],x(p[1]))).join('')+row('<b>You earn</b>',`<b>${f(infRate())}/s</b>`):[0,2,3,4,6].filter(i=>S.div[i]).sort((a,b)=>o[b]-o[a]).map(i=>row(SIN[i],f(o[i])+'/s')).join('')+(L.length?row('<em>These figures already include</em>','')+L.map(p=>row(p[0],x(p[1]))).join(''):'')+row('<b>You earn</b>',`<b>${f(flow(o))}/s</b>`)}</dl><button class="go" data-a="later">Close</button>`)},
+ next(){if(ui.tour&&ui.step<ui.tour.length-1){ui.step++;showStep()}else go.skip()},skip(){$('coach').close();ui.peek=null},
+ tour(k){play(k)},
+ aim(){const a=near();if(a){const [k,v]=a[1].split(':');if(v===undefined)go.tab(k);else go[k](v);draw();const e=target1(a[2]);e?.scrollIntoView({block:'nearest'});glow(e)}else{go.tab(S.tab==='deep'?'deep':S.hell?'hell':'soc');draw();glow($('goal'))}},
+ relic(i){i=+i;const had=S.relic[i];act.relic(i);if(!had&&S.relic[i]){seen=S.log[0];go.show(i)}},
+ show(i){i=+i;const r=RELIC[i];if(!S.relic[i]||!relicOpen(i))return;ui.peek=[0,H0,V0][r[2]];draw();coach([['',`.rel[data-r="${i}"]`,r[0],`<b>${r[4]}</b> ${r[1]}`]])},
+ rank(){act.rank();if(S.rank===3&&!S.tour[1])S.tab='heav'},
  tab(k){S.tab=k;if(k!=='board')S.anew=0},bd(k){S.tab='board';ui.board=k},pg0(k){S.tab='soc';ui.soc=k},
  op(i){watch('op',+i,()=>act.op(+i))},div(i){watch('div',+i,()=>act.div(+i))},
  rumor(){S.anew=0;const x=rumor();act.rumor();fly('+'+f(x))},refuse(){const x=rumor()*2.5;act.refuse();fly('+'+f(x))},slam(){const a=S.tor;act.slam();fly('+'+f(S.tor-a))},turn(){const a=S.echo;act.turn();fly('+'+f(S.echo-a))},
@@ -864,7 +991,7 @@ const go={
  charter(k){act.charter(+k);shut()},
  swear(){const i=oathDue();if(i<0)return;dlg('oath',`<h2>Swear one</h2><p class="sm">You cannot take it back before the next takeover.</p>${[1,2].map(k=>`<button data-a="oath:${i*10+k}">${OATHS[i][k][0]}<small>${OATHS[i][k][1]}</small></button>`).join('')}<button data-a="later">Decide later</button>`)},
  oath(x){act.oath(+x);shut()},
- gate(){if(S.app<0)return;S.tab='heav';const a=APPL[S.app];dlg('gate',`<h2>${esc(a[0])}</h2><p>${esc(a[1])}</p><p class="sm">${esc(a[2])}</p><button data-a="judge:1">Refuse them<small>50s of influence, and ${SIN[a[3]]} works 5% harder for this society</small></button><button data-a="judge:0">Let them in<small>Hope to full, exposure −25</small></button><button data-a="later">Make them wait</button>`)},
+ gate(){if(S.app<0)return;S.tab='heav';const a=APPL[S.app];dlg('gate',`<h2>${esc(a[0])}</h2><p>${esc(a[1])}</p><p class="sm">${esc(a[2])}</p><button data-a="judge:1">Refuse them<small>50s of influence, and ${SIN[a[3]]} works ${rl(16)?10:5}% harder for this society</small></button><button data-a="judge:0">Let them in<small>Hope to full, exposure −25</small></button><button data-a="later">Make them wait</button>`)},
  judge(k){if(k===undefined)return go.gate();act.judge(+k);shut()},
  pg(k){if(S.tab==='soc'&&k!=='take')ui.soc=k;else{S.tab='hell';ui.hell=k;ui.sin=-1}},sin(i){S.tab='hell';ui.sin=ui.last=+i},pick(i){ui.pick=+i},more(){$('main').scrollBy({top:$('main').clientHeight*.7,behavior:still0.matches?'auto':'smooth'})},mode(){S.buy=S.buy===1?10:S.buy===10?0:1},open(k){ui.open=ui.open===k?'':k},
  memo(){if(S.ev<0)return;const e=EV[S.ev];dlg('memo',`<p>${e[1]}</p>${[2,3].map(k=>`<button data-a="ev:${k}">${e[k][0]}<small>${e[k][2]}</small></button>`).join('')}<button data-a="later">Decide later</button>`)},later:shut,
@@ -877,10 +1004,11 @@ const go={
  load(){let s=null;try{s=adopt(JSON.parse(decodeURIComponent(escape(atob($('code').value.trim())))))}catch{}if(!s){ui.msg='That is not a save code from this game.';return}S=s;S.tab='board';ui.board='files';era='';catchUp();force();$('code').value='';ui.msg='Loaded.'},
  wipe(){if(arm('wipe')){S=fresh();era='';force()}}};
 /* nothing happens to a new society until it is started */
-const PASSIVE=['tab','pg','pg0','sin','mode','open','memo','later','fig','copy','at','pick','more','deal','spon','bd','chart','share','wash','stain','swear','gate'];
-const run=a=>{const [k,v]=a.split(':');if(!PASSIVE.includes(k)&&!(k==='slam'&&active().includes(1)))wake();if(go[k])go[k](v);else if(act[k])act[k](v===undefined?v:+v);if(Date.now()-mine>1000)force();draw()};
+const PASSIVE=['tab','pg','pg0','sin','mode','open','memo','later','fig','copy','at','pick','more','deal','spon','bd','chart','share','wash','stain','swear','gate','sum','next','skip','aim','tour','show','sa'];
+const run=a=>{const [k,v]=a.split(':');if(!PASSIVE.includes(k)&&!(k==='slam'&&active().includes(1)))wake();if(go[k])go[k](v);else if(act[k])act[k](v===undefined?v:+v);if(Date.now()-mine>1000)force();draw();guide()};
 document.addEventListener('click',e=>{if(e.target.id==='toast'){e.target.hidden=true;return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)run(b.dataset.a)});
-$('memo').addEventListener('close',()=>ui.dlg='');
+/* the browser reports a close a moment late, by which time the next one may already be open */
+$('memo').addEventListener('close',()=>{if(!$('memo').open)ui.dlg=''});$('coach').addEventListener('close',()=>{if($('coach').open)return;ui.tour=null;ui.peek=null;$('scene').classList.remove('only');document.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));draw()});
 $('scene').addEventListener('keydown',e=>{const b=e.target.closest('[data-a]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();run(b.dataset.a)}});
 const start=d=>{let s=null;try{s=d&&d.v?adopt(d):null}catch{}const o=stored();if(!s||(o&&o.last>s.last))s=o||s;if(s){S=s;mine=S.last}else note('A card under your door: “You have been chosen. Bring nothing. Tell nobody.”');
  {const L=S.log.slice();honours();const n=sum(S.aw);if(n&&S.log.length&&S.log[0]!==L[0]&&!L.some(x=>/^(Honor|Commend)/.test(x))){S.log=L;note(`You have earned ${n} honors for work you have already done. They are in the book.`)}}
@@ -888,7 +1016,7 @@ const start=d=>{let s=null;try{s=d&&d.v?adopt(d):null}catch{}const o=stored();if
  setInterval(()=>{const now=Date.now(),dt=Math.max(0,(now-then)/1000);then=now;
   if(S.anew)S.last=now;else if(dt>20){S.last=now-dt*1000;catchUp()}else step(dt,document.hidden);
   if(n%10===0&&!document.hidden){honours();const h=Math.min(6,torL()/4|0);if(h>S.hot){S.hot=h;note(`Hell has reached ${degrees().toLocaleString('en')} degrees. ${HOT[h]}.`)}}
-  if(!document.hidden)draw();if(++n%50===0&&!document.hidden&&!save())sync()},100);
+  if(!document.hidden){draw();if(n%5===0)guide()}if(++n%50===0&&!document.hidden&&!save())sync()},100);
  addEventListener('storage',e=>{if(e.key===KEY)sync()});addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{sync();then=Date.now()}})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
